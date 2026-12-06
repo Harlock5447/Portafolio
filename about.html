@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sobre Mí · Jeremy QR</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: "#070A0D",
+              surface: "#0E1318",
+              emeraldAccent: "#10B981",
+              tealAccent: "#2DD4BF",
+              amberAccent: "#F59E0B",
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            animation: {
+              blob: 'blob 9s infinite ease-in-out',
+              'float-slow': 'floatSlow 6s ease-in-out infinite',
+            },
+            keyframes: {
+              blob: {
+                '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(28px, -42px) scale(1.08)' },
+                '66%': { transform: 'translate(-22px, 24px) scale(0.94)' },
+              },
+              floatSlow: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-8px)' },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        background-color: #070A0D;
+        background-image:
+          radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+          linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        background-size: 32px 32px, 64px 64px, 64px 64px;
+        color: #9CA3AF;
+        overflow-x: hidden;
+      }
+      .glass {
+        background: rgba(14, 19, 24, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .glass-hover {
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+      .glass-hover:hover {
+        transform: translateY(-4px);
+        border-color: rgba(16, 185, 129, 0.42);
+        box-shadow: 0 20px 45px -18px rgba(16, 185, 129, 0.22);
+      }
+      .text-gradient {
+        background: linear-gradient(95deg, #34D399 0%, #2DD4BF 55%, #10B981 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .btn-emerald {
+        background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+        color: #04130D;
+        font-weight: 700;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.45);
+      }
+      .btn-emerald:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+        box-shadow: 0 12px 28px -6px rgba(45, 212, 191, 0.55);
+      }
+      .tech-card {
+        background: rgba(14, 19, 24, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: all 0.3s ease;
+      }
+      .tech-card:hover {
+        transform: translateY(-5px);
+        background: rgba(16, 185, 129, 0.08);
+        border-color: rgba(16, 185, 129, 0.45);
+        box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.25);
+      }
+      .tech-card i {
+        transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+      }
+      .tech-card:hover i {
+        transform: scale(1.1);
+        filter: grayscale(0%) !important;
+        opacity: 1 !important;
+      }
+      .input-glass {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #F9FAFB;
+        transition: all 0.25s ease;
+      }
+      .input-glass:focus {
+        background: rgba(16, 185, 129, 0.05);
+        border-color: #10B981;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .nav-active {
+        color: #FFFFFF;
+        font-weight: 600;
+        position: relative;
+      }
+      .nav-active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 2px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #10B981, #2DD4BF);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <!-- Ambient Obsidian & Emerald Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+      <div class="absolute -top-24 left-1/5 w-[420px] h-[420px] bg-emerald-600/20 rounded-full filter blur-[140px] animate-blob"></div>
+      <div class="absolute top-1/3 right-0 w-[380px] h-[380px] bg-teal-500/15 rounded-full filter blur-[140px] animate-blob" style="animation-delay: 2.5s;"></div>
+      <div class="absolute -bottom-32 left-1/3 w-[360px] h-[360px] bg-amber-500/10 rounded-full filter blur-[140px] animate-blob" style="animation-delay: 5s;"></div>
+    </div>
+    <header class="fixed w-full top-0 z-50 glass border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 text-xl md:text-2xl font-extrabold tracking-tight text-white hover:opacity-90 transition">
+          <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 font-mono text-sm">JQ</span>
+          <span>JEREMY <span class="text-gradient">QR</span></span>
+        </a>
+
+        <nav class="hidden md:block" aria-label="Navegación principal">
+          <ul class="flex items-center space-x-8 text-sm font-medium">
+          <li><a class="text-gray-400 hover:text-white transition" href="index.html">Inicio</a></li>
+          <li><a class="nav-active" href="about.html">Sobre mí</a></li>
+          <li><a class="text-gray-400 hover:text-white transition" href="tecnologias.html">Tecnologías</a></li>
+          <li><a class="text-gray-400 hover:text-white transition" href="portafolio.html">Portafolio</a></li>
+          </ul>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4">
+          <div class="flex items-center gap-3 pr-2 border-r border-white/10 text-gray-400">
+            <a href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-emerald-400 transition transform hover:scale-110">
+              <i class="fab fa-github text-lg"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-teal-300 transition transform hover:scale-110">
+              <i class="fab fa-linkedin text-lg"></i>
+            </a>
+          </div>
+          <a href="contactame.html" class="btn-emerald px-5 py-2.5 rounded-xl text-sm">
+            Contrátame
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-200 hover:border-emerald-500/40 transition">
+          <i class="fas fa-bars text-lg" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+
+      <!-- Menú móvil -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0A0F14]/95 backdrop-blur-xl px-6 py-4 space-y-2">
+          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="index.html">Inicio</a>
+          <a class="block px-4 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/25" href="about.html">Sobre mí</a>
+          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="tecnologias.html">Tecnologías</a>
+          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="portafolio.html">Portafolio</a>
+        <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-4 text-gray-400 pl-2">
+            <a href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition"><i class="fab fa-github text-xl"></i></a>
+            <a href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition"><i class="fab fa-linkedin text-xl"></i></a>
+          </div>
+          <a href="contactame.html" class="btn-emerald px-5 py-2.5 rounded-xl text-sm">Contrátame</a>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 md:px-10 pt-32 pb-24">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 reveal active">
+        <!-- Columna izquierda -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+          <div class="relative w-full aspect-square max-w-sm mx-auto group">
+            <div class="absolute -inset-1.5 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-3xl blur-lg opacity-25 group-hover:opacity-50 transition duration-700"></div>
+            <div class="relative w-full h-full rounded-3xl overflow-hidden border border-white/15 bg-[#0E1318]">
+              <img src="img/imagen_por.png" alt="Jeremy Quispitira" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 glass rounded-2xl text-center hover:border-emerald-500/35 transition">
+              <i class="fas fa-laptop-code text-emerald-400 mb-2 text-xl"></i>
+              <h3 class="text-white font-semibold text-sm">Frontend</h3>
+              <p class="text-xs text-gray-500 mt-0.5">UI & Responsive</p>
+            </div>
+            <div class="p-4 glass rounded-2xl text-center hover:border-teal-400/35 transition">
+              <i class="fas fa-server text-teal-300 mb-2 text-xl"></i>
+              <h3 class="text-white font-semibold text-sm">Backend</h3>
+              <p class="text-xs text-gray-500 mt-0.5">APIs & Datos</p>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-5 space-y-3 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">Ubicación</span>
+              <span class="text-white font-medium">Lima, Perú</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">Disponibilidad</span>
+              <span class="text-emerald-400 font-mono text-xs bg-emerald-500/10 px-2.5 py-1 rounded-full">Disponible</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400">Proyecto activo</span>
+              <a href="https://transportador.online" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline font-mono text-xs">transportador.online</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="lg:col-span-8 flex flex-col gap-10">
+          <div class="glass rounded-3xl p-8 md:p-10 border border-white/10">
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Perfil profesional</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white mt-2 mb-6">¿Quién soy?</h1>
+            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+              Soy <span class="text-emerald-400 font-semibold">Jeremy Quispitira</span>, desarrollador web en constante evolución. Me apasiona transformar ideas reales en aplicaciones funcionales y claras, cuidando tanto la arquitectura lógica como la experiencia visual del usuario.
+            </p>
+            <p class="text-gray-400 leading-relaxed">
+              Mi enfoque combina interfaces limpias, rendimiento y soluciones orientadas a negocio: desde sistemas de reserva y cotización con mapas en tiempo real hasta plataformas web adaptables pensadas para funcionar sin fricción en escritorio y móvil.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-sm">
+                <i class="fas fa-stream"></i>
+              </span>
+              Trayectoria & Proyecto Principal
+            </h2>
+
+            <div class="relative border-l-2 border-white/10 ml-4 space-y-8">
+              <!-- Proyecto Transporte -->
+              <div class="relative pl-9">
+                <span class="absolute -left-[10px] top-2 h-4 w-4 rounded-full border-4 border-[#070A0D] bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.8)]"></span>
+                <div class="glass glass-hover p-6 rounded-2xl border border-emerald-500/25">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-mono text-emerald-400">2025 - Actualidad · En producción</span>
+                    <a href="https://transportador.online" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-teal-300 hover:text-white transition inline-flex items-center gap-1.5">
+                      transportador.online <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                  </div>
+                  <h3 class="text-xl font-bold text-white">Eduardo · Plataforma de Transporte Privado</h3>
+                  <p class="text-gray-400 mt-2 text-sm leading-relaxed">
+                    Diseño y desarrollo integral de la plataforma web de reservas y cotización de traslados privados en Lima y provincias. Implementación de mapa interactivo con GPS, cálculo automático de tarifas sin cobros dinámicos, cuentas de usuario, tickets digitales, seguimiento en vivo y conexión directa con WhatsApp.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Formación -->
+              <div class="relative pl-9">
+                <span class="absolute -left-[10px] top-2 h-4 w-4 rounded-full border-4 border-[#070A0D] bg-teal-400"></span>
+                <div class="glass p-6 rounded-2xl border border-white/10">
+                  <span class="text-xs font-mono text-teal-300 mb-1 block">2023 - Actualidad</span>
+                  <h3 class="text-lg font-bold text-white">Formación Continua en Desarrollo Web</h3>
+                  <p class="text-gray-400 mt-2 text-sm leading-relaxed">
+                    Estudio y práctica constante en desarrollo frontend y backend, diseño de interfaces modernas con Tailwind CSS, JavaScript, React, Node.js, bases de datos relacionales y despliegue web.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Próximamente -->
+              <div class="relative pl-9">
+                <span class="absolute -left-[10px] top-2 h-4 w-4 rounded-full border-4 border-[#070A0D] bg-gray-600"></span>
+                <div class="glass p-6 rounded-2xl border border-dashed border-white/15 opacity-80">
+                  <span class="text-xs font-mono text-amber-400 mb-1 block">Próximamente</span>
+                  <h3 class="text-lg font-bold text-white">Nuevos proyectos en camino...</h3>
+                  <p class="text-gray-400 mt-2 text-sm leading-relaxed">
+                    Explorando nuevas soluciones web y aplicaciones interactivas que pronto se sumarán al portafolio.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-white/10 bg-[#050709]/80 backdrop-blur-md mt-auto">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3 text-sm text-gray-500">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <p>© 2026 Jeremy Quispitira · Lima, Perú.</p>
+        </div>
+        <div class="flex items-center space-x-6 text-gray-400">
+          <a class="hover:text-emerald-400 transition flex items-center gap-2 text-sm" href="https://transportador.online" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-globe"></i><span class="font-mono text-xs hidden sm:inline">transportador.online</span>
+          </a>
+          <a class="hover:text-emerald-400 transition" href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github text-lg"></i></a>
+          <a class="hover:text-teal-300 transition" href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin text-lg"></i></a>
+          <a class="hover:text-amber-400 transition" href="mailto:jeremyqr54@gmail.com" aria-label="Email"><i class="fas fa-envelope text-lg"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Menú móvil
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+          if (menuIcon) {
+            menuIcon.className = isHidden ? 'fas fa-bars text-lg' : 'fas fa-xmark text-lg';
+          }
+        });
+      }
+
+      // Animación reveal con IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('active'));
+      }
+    </script>
+  </body>
+</html>

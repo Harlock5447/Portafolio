@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Jeremy QR · Desarrollador Web</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: "#070A0D",
+              surface: "#0E1318",
+              emeraldAccent: "#10B981",
+              tealAccent: "#2DD4BF",
+              amberAccent: "#F59E0B",
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            animation: {
+              blob: 'blob 9s infinite ease-in-out',
+              'float-slow': 'floatSlow 6s ease-in-out infinite',
+            },
+            keyframes: {
+              blob: {
+                '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(28px, -42px) scale(1.08)' },
+                '66%': { transform: 'translate(-22px, 24px) scale(0.94)' },
+              },
+              floatSlow: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-8px)' },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        background-color: #070A0D;
+        background-image:
+          radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+          linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        background-size: 32px 32px, 64px 64px, 64px 64px;
+        color: #9CA3AF;
+        overflow-x: hidden;
+      }
+      .glass {
+        background: rgba(14, 19, 24, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .glass-hover {
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      }
+      .glass-hover:hover {
+        transform: translateY(-4px);
+        border-color: rgba(16, 185, 129, 0.42);
+        box-shadow: 0 20px 45px -18px rgba(16, 185, 129, 0.22);
+      }
+      .text-gradient {
+        background: linear-gradient(95deg, #34D399 0%, #2DD4BF 55%, #10B981 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .btn-emerald {
+        background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+        color: #04130D;
+        font-weight: 700;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.45);
+      }
+      .btn-emerald:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+        box-shadow: 0 12px 28px -6px rgba(45, 212, 191, 0.55);
+      }
+      .tech-card {
+        background: rgba(14, 19, 24, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: all 0.3s ease;
+      }
+      .tech-card:hover {
+        transform: translateY(-5px);
+        background: rgba(16, 185, 129, 0.08);
+        border-color: rgba(16, 185, 129, 0.45);
+        box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.25);
+      }
+      .tech-card i {
+        transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+      }
+      .tech-card:hover i {
+        transform: scale(1.1);
+        filter: grayscale(0%) !important;
+        opacity: 1 !important;
+      }
+      .input-glass {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #F9FAFB;
+        transition: all 0.25s ease;
+      }
+      .input-glass:focus {
+        background: rgba(16, 185, 129, 0.05);
+        border-color: #10B981;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .nav-active {
+        color: #FFFFFF;
+        font-weight: 600;
+        position: relative;
+      }
+      .nav-active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 2px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #10B981, #2DD4BF);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <!-- Ambient Obsidian & Emerald Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+      <div class="absolute -top-24 left-1/5 w-[420px] h-[420px] bg-emerald-600/20 rounded-full filter blur-[140px] animate-blob"></div>
+      <div class="absolute top-1/3 right-0 w-[380px] h-[380px] bg-teal-500/15 rounded-full filter blur-[140px] animate-blob" style="animation-delay: 2.5s;"></div>
+      <div class="absolute -bottom-32 left-1/3 w-[360px] h-[360px] bg-amber-500/10 rounded-full filter blur-[140px] animate-blob" style="animation-delay: 5s;"></div>
+    </div>
+    <header class="fixed w-full top-0 z-50 glass border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 text-xl md:text-2xl font-extrabold tracking-tight text-white hover:opacity-90 transition">
+          <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 font-mono text-sm">JQ</span>
+          <span>JEREMY <span class="text-gradient">QR</span></span>
+        </a>
+
+        <nav class="hidden md:block" aria-label="Navegación principal">
+          <ul class="flex items-center space-x-8 text-sm font-medium">
+          <li><a class="nav-active" href="index.html">Inicio</a></li>
+          <li><a class="text-gray-400 hover:text-white transition" href="about.html">Sobre mí</a></li>
+          <li><a class="text-gray-400 hover:text-white transition" href="tecnologias.html">Tecnologías</a></li>
+          <li><a class="text-gray-400 hover:text-white transition" href="portafolio.html">Portafolio</a></li>
+          </ul>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4">
+          <div class="flex items-center gap-3 pr-2 border-r border-white/10 text-gray-400">
+            <a href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-emerald-400 transition transform hover:scale-110">
+              <i class="fab fa-github text-lg"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-teal-300 transition transform hover:scale-110">
+              <i class="fab fa-linkedin text-lg"></i>
+            </a>
+          </div>
+          <a href="contactame.html" class="btn-emerald px-5 py-2.5 rounded-xl text-sm">
+            Contrátame
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-200 hover:border-emerald-500/40 transition">
+          <i class="fas fa-bars text-lg" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+
+      <!-- Menú móvil -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0A0F14]/95 backdrop-blur-xl px-6 py-4 space-y-2">
+          <a class="block px-4 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/25" href="index.html">Inicio</a>
+          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="about.html">Sobre mí</a>
+          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="tecnologias.html">Tecnologías</a>
+          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="portafolio.html">Portafolio</a>
+        <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-4 text-gray-400 pl-2">
+            <a href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition"><i class="fab fa-github text-xl"></i></a>
+            <a href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition"><i class="fab fa-linkedin text-xl"></i></a>
+          </div>
+          <a href="contactame.html" class="btn-emerald px-5 py-2.5 rounded-xl text-sm">Contrátame</a>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 md:px-10 pt-32 pb-24 space-y-28">
+
+      <!-- HERO -->
+      <section class="min-h-[72vh] flex flex-col-reverse lg:flex-row items-center justify-between gap-14">
+        <div class="text-center lg:text-left max-w-2xl reveal active">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 text-xs font-mono font-medium tracking-wider text-emerald-300 uppercase bg-emerald-500/10 rounded-full border border-emerald-500/25">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Disponible para proyectos y colaboraciones
+          </div>
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 leading-[1.1] tracking-tight">
+            Hola, soy <br />
+            <span class="text-gradient">Jeremy Quispitira</span>
+          </h1>
+          <p class="text-lg md:text-xl text-gray-400 mb-8 leading-relaxed">
+            Desarrollador Web enfocado en crear aplicaciones <span class="text-white font-medium">rápidas</span>, <span class="text-white font-medium">limpias</span> y <span class="text-white font-medium">listas para producción</span>. Transformo ideas reales en experiencias digitales modernas.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+            <a href="portafolio.html" class="btn-emerald text-center px-8 py-3.5 rounded-xl text-sm inline-flex items-center justify-center gap-2">
+              Ver Portafolio <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="https://transportador.online" target="_blank" rel="noopener noreferrer" class="glass text-center text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:border-emerald-500/45 hover:bg-emerald-500/10 transition inline-flex items-center justify-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Ver proyecto en vivo
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0">
+            <div class="glass rounded-2xl p-3.5 text-center lg:text-left">
+              <p class="font-mono text-lg font-bold text-white">Full-Stack</p>
+              <p class="text-xs text-gray-400">Frontend & Backend</p>
+            </div>
+            <div class="glass rounded-2xl p-3.5 text-center lg:text-left">
+              <p class="font-mono text-lg font-bold text-emerald-400">En vivo</p>
+              <p class="text-xs text-gray-400">transportador.online</p>
+            </div>
+            <div class="glass rounded-2xl p-3.5 text-center lg:text-left">
+              <p class="font-mono text-lg font-bold text-teal-300">Lima, PE</p>
+              <p class="text-xs text-gray-400">Remoto / Local</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group reveal active animate-float-slow">
+          <div class="absolute -inset-2 bg-gradient-to-tr from-emerald-500 via-teal-400 to-amber-400/60 rounded-full blur-2xl opacity-30 group-hover:opacity-55 transition duration-700"></div>
+          <div class="relative w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] rounded-full p-2.5 bg-gradient-to-tr from-emerald-500/40 via-white/10 to-teal-400/40">
+            <div class="w-full h-full rounded-full overflow-hidden bg-[#0E1318] border-4 border-[#070A0D]">
+              <img src="img/imagen_por.png" alt="Jeremy Quispitira" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500 scale-105 group-hover:scale-100" />
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2.5 glass px-4 py-2.5 rounded-2xl absolute -bottom-3 -left-4 border border-emerald-500/30 shadow-xl">
+            <i class="fas fa-code text-emerald-400"></i>
+            <span class="font-mono text-xs text-gray-200">Código limpio & UI moderna</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STACK RESUMIDO -->
+      <section class="reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Stack principal</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-1">Herramientas & Tecnologías</h2>
+          </div>
+          <a href="tecnologias.html" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-teal-300 transition">
+            Explorar stack completo <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="devicon-html5-plain colored text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">HTML5</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="devicon-css3-plain colored text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">CSS3</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="devicon-javascript-plain colored text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">JavaScript</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="devicon-tailwindcss-original colored text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">Tailwind</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="devicon-react-original colored text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">React</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="devicon-nodejs-plain colored text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">Node.js</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="devicon-mysql-plain colored text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">MySQL</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="fas fa-map-location-dot text-emerald-400 text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">Mapas & GPS</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="fas fa-mobile-screen-button text-teal-300 text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">PWA / App</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="fab fa-whatsapp text-emerald-400 text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">WhatsApp API</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="fa-brands fa-php text-[#777bb4] text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">PHP</span>
+          </div>
+          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
+            <i class="fa-brands fa-python text-[#3776ab] text-4xl grayscale opacity-80"></i>
+            <span class="text-xs font-mono text-gray-400">Python</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYECTO DESTACADO + PRÓXIMAMENTE -->
+      <section class="reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Trabajo publicado</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-1">Proyectos Destacados</h2>
+            <p class="text-gray-400 mt-2">Proyecto real en funcionamiento y próximos lanzamientos en desarrollo.</p>
+          </div>
+          <a href="portafolio.html" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-teal-300 transition">
+            Ir a Portafolio <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- ÚNICO PROYECTO ACTIVO: Transporte Privado -->
+          <article class="glass glass-hover rounded-3xl overflow-hidden flex flex-col group border border-emerald-500/25">
+            <div class="h-52 overflow-hidden relative bg-[#0B1117]">
+              <img src="img/transporte.jpg" alt="Eduardo - Transporte Privado en Lima" class="w-full h-full object-cover object-top transform group-hover:scale-105 transition duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono bg-[#070A0D]/85 text-emerald-300 border border-emerald-500/35 backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> EN VIVO
+              </span>
+            </div>
+
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition">Eduardo · Transporte Privado</h3>
+              </div>
+              <p class="text-sm text-gray-400 leading-relaxed mb-5 flex-1">
+                Plataforma web de reservas y cotización al instante para transporte privado en Lima, con mapa GPS, tickets digitales, seguimiento en vivo y WhatsApp directo.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">JS / React</span>
+                <span class="text-[11px] font-mono bg-teal-500/10 text-teal-300 border border-teal-500/20 px-2.5 py-0.5 rounded-full">Tailwind</span>
+                <span class="text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2.5 py-0.5 rounded-full">GPS & Mapas</span>
+                <span class="text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">PWA</span>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                <a href="https://transportador.online" target="_blank" rel="noopener noreferrer" class="btn-emerald px-4 py-2 rounded-xl text-xs inline-flex items-center gap-2">
+                  transportador.online <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <button type="button" data-open-project-modal class="text-xs font-medium text-gray-300 hover:text-emerald-300 transition inline-flex items-center gap-1.5">
+                  <i class="fas fa-circle-info"></i> Detalles
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Espacio 2: Próximamente -->
+          <article class="glass rounded-3xl border border-dashed border-white/15 flex flex-col justify-center items-center p-8 text-center min-h-[380px] hover:border-emerald-500/30 transition">
+            <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-5 text-emerald-400/70">
+              <i class="fas fa-hourglass-half text-2xl"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full mb-3">
+              En desarrollo
+            </span>
+            <h3 class="text-xl font-bold text-white mb-2">Próximamente...</h3>
+            <p class="text-sm text-gray-500 max-w-xs leading-relaxed">
+              Espacio reservado para un nuevo proyecto web en construcción. Muy pronto disponible por aquí.
+            </p>
+          </article>
+
+          <!-- Espacio 3: Próximamente -->
+          <article class="glass rounded-3xl border border-dashed border-white/15 flex flex-col justify-center items-center p-8 text-center min-h-[380px] hover:border-teal-400/30 transition">
+            <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-5 text-teal-400/70">
+              <i class="fas fa-code-branch text-2xl"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-gray-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full mb-3">
+              Planificado
+            </span>
+            <h3 class="text-xl font-bold text-white mb-2">Próximamente...</h3>
+            <p class="text-sm text-gray-500 max-w-xs leading-relaxed">
+              Trabajando en nuevas ideas y funcionalidades full-stack. ¡Vuelve pronto para verlo en vivo!
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="reveal">
+        <div class="glass rounded-3xl p-8 md:p-12 border border-emerald-500/20 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+          <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="max-w-xl text-center md:text-left relative z-10">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">¿Tienes un proyecto en mente?</h2>
+            <p class="text-gray-400">
+              Podemos diseñar y llevar a producción tu sitio o aplicación web con foco en rendimiento, diseño moderno y facilidad de uso.
+            </p>
+          </div>
+          <a href="contactame.html" class="btn-emerald px-8 py-4 rounded-xl text-sm shrink-0 relative z-10 inline-flex items-center gap-2">
+            Hablemos ahora <i class="fas fa-paper-plane"></i>
+          </a>
+        </div>
+      </section>
+
+    </main>
+    <!-- Modal de detalles: Eduardo Transporte Privado -->
+    <div id="project-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+      <div class="glass max-w-3xl w-full rounded-3xl overflow-hidden border border-emerald-500/30 shadow-2xl max-h-[90vh] flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0A0F14]">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="font-mono text-xs text-emerald-300 truncate">https://transportador.online</span>
+          </div>
+          <button id="close-modal-btn" type="button" aria-label="Cerrar modal" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center transition">
+            <i class="fas fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="overflow-y-auto p-6 md:p-8 space-y-6">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0B1117]">
+            <img src="img/transporte.jpg" alt="Eduardo - Transporte Privado en Lima" class="w-full h-56 md:h-72 object-cover object-top" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-2">
+                <i class="fas fa-circle text-[7px] text-emerald-400"></i> EN PRODUCCIÓN · LIMA, PERÚ
+              </span>
+              <h3 class="text-2xl md:text-3xl font-bold text-white">Eduardo · Transporte Privado en Lima</h3>
+            </div>
+            <a href="https://transportador.online" target="_blank" rel="noopener noreferrer" class="btn-emerald px-5 py-2.5 rounded-xl text-sm inline-flex items-center gap-2">
+              Visitar sitio web <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+
+          <p class="text-gray-300 leading-relaxed">
+            Plataforma web completa para un servicio de transporte privado bajo reserva en Lima Metropolitana y provincias. Permite cotizar al instante con precio cerrado (sin tarifas dinámicas ni comisiones de apps), seleccionar origen y destino mediante mapa interactivo y GPS, validar disponibilidad en tiempo real, emitir comprobantes digitales y hacer seguimiento en vivo del conductor con confirmación directa vía WhatsApp.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <p class="text-emerald-400 font-semibold mb-1"><i class="fas fa-map-location-dot mr-2"></i>Cotizador & Mapa GPS</p>
+              <p class="text-gray-400 text-xs leading-relaxed">Cálculo inmediato por kilómetro (desde S/ 3.00) o por hora (S/ 30.00/h) ajustando pines en el mapa.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <p class="text-teal-300 font-semibold mb-1"><i class="fas fa-location-crosshairs mr-2"></i>Seguimiento en Vivo</p>
+              <p class="text-gray-400 text-xs leading-relaxed">Ubicación compartible en tiempo real con familiares y verificación de llegada del conductor.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <p class="text-emerald-400 font-semibold mb-1"><i class="fas fa-ticket mr-2"></i>Cuentas & Ticket Digital</p>
+              <p class="text-gray-400 text-xs leading-relaxed">Historial de viajes, comprobante digital al instante y pagos flexibles (Yape, Plin, efectivo o transferencia).</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <p class="text-teal-300 font-semibold mb-1"><i class="fab fa-whatsapp mr-2"></i>Integración WhatsApp & App</p>
+              <p class="text-gray-400 text-xs leading-relaxed">Confirmación en un clic por WhatsApp directo y experiencia instalable tipo Web App (PWA).</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">Tecnologías aplicadas</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">HTML5 / CSS3</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">JavaScript</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Tailwind CSS</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/25">React</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/25">Node.js</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/25">MySQL / SQL</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">Mapas & GPS</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">Tiempo Real</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">PWA</span>
+              <span class="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">WhatsApp API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const modal = document.getElementById('project-modal');
+        const closeBtn = document.getElementById('close-modal-btn');
+        const openBtns = document.querySelectorAll('[data-open-project-modal]');
+        if (!modal) return;
+
+        function openModal() {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        openBtns.forEach((btn) => btn.addEventListener('click', openModal));
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+      })();
+    </script>
+    <footer class="border-t border-white/10 bg-[#050709]/80 backdrop-blur-md mt-auto">
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3 text-sm text-gray-500">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <p>© 2026 Jeremy Quispitira · Lima, Perú.</p>
+        </div>
+        <div class="flex items-center space-x-6 text-gray-400">
+          <a class="hover:text-emerald-400 transition flex items-center gap-2 text-sm" href="https://transportador.online" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-globe"></i><span class="font-mono text-xs hidden sm:inline">transportador.online</span>
+          </a>
+          <a class="hover:text-emerald-400 transition" href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github text-lg"></i></a>
+          <a class="hover:text-teal-300 transition" href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin text-lg"></i></a>
+          <a class="hover:text-amber-400 transition" href="mailto:jeremyqr54@gmail.com" aria-label="Email"><i class="fas fa-envelope text-lg"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Menú móvil
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+          if (menuIcon) {
+            menuIcon.className = isHidden ? 'fas fa-bars text-lg' : 'fas fa-xmark text-lg';
+          }
+        });
+      }
+
+      // Animación reveal con IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('active'));
+      }
+    </script>
+  </body>
+</html>
