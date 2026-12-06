@@ -261,10 +261,12 @@
             <p class="text-sm text-gray-400 mb-6">Completa los campos y tu mensaje llegará directo a mi correo.</p>
 
             <form id="contact-form" action="https://formsubmit.co/jeremyqr54@gmail.com" method="POST" class="space-y-5">
-              <!-- Configuración FormSubmit + protección anti-spam -->
+              <!-- Configuración FormSubmit (envío nativo sin bloqueo CORS) -->
               <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_subject" id="hidden-subject" value="Nuevo mensaje desde tu Portafolio" />
+              <input type="hidden" name="_next" id="hidden-next" value="" />
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
@@ -279,7 +281,7 @@
 
               <div>
                 <label for="contact-subject" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">Asunto</label>
-                <input id="contact-subject" name="subject" class="w-full px-4 py-3 rounded-xl input-glass text-sm" placeholder="Ej: Cotización de página web, colaboración..." />
+                <input id="contact-subject" name="asunto" class="w-full px-4 py-3 rounded-xl input-glass text-sm" placeholder="Ej: Cotización de página web, colaboración..." />
               </div>
 
               <div>
@@ -318,6 +320,8 @@
         const submitBtn = document.getElementById('submit-btn');
         const submitBtnText = document.getElementById('submit-btn-text');
         const submitBtnIcon = document.getElementById('submit-btn-icon');
+        const hiddenSubject = document.getElementById('hidden-subject');
+        const hiddenNext = document.getElementById('hidden-next');
 
         function setMsg(html, status = 'info') {
           const styles = {
@@ -329,83 +333,54 @@
           msg.innerHTML = html;
         }
 
-        function setLoading(loading) {
-          if (!submitBtn) return;
-          submitBtn.disabled = loading;
-          if (submitBtnText) submitBtnText.textContent = loading ? 'Enviando mensaje...' : 'Enviar Mensaje';
-          if (submitBtnIcon) submitBtnIcon.className = loading ? 'fas fa-circle-notch fa-spin' : 'fas fa-paper-plane';
+        // Configurar redirección de vuelta a esta misma página con ?enviado=1
+        if (hiddenNext && window.location.protocol !== 'file:') {
+          const cleanUrl = window.location.origin + window.location.pathname;
+          hiddenNext.value = cleanUrl + '?enviado=1';
+        }
+
+        // Mostrar confirmación si vuelve tras enviar el formulario
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('enviado') === '1') {
+          setMsg('¡Mensaje enviado correctamente! Te responderé pronto a tu correo.', 'success');
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
         }
 
         if (form) {
-          form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const fd = new FormData(form);
-            const honey = (fd.get('_honey') || '').trim();
-            if (honey) return; // Bloqueo silencioso de bots
-
-            const name = (fd.get('name') || '').trim();
-            const email = (fd.get('email') || '').trim();
-            const customSubject = (fd.get('subject') || '').trim();
-            const message = (fd.get('message') || '').trim();
+          form.addEventListener('submit', function (e) {
+            const name = (document.getElementById('contact-name')?.value || '').trim();
+            const email = (document.getElementById('contact-email')?.value || '').trim();
+            const customSubject = (document.getElementById('contact-subject')?.value || '').trim();
+            const message = (document.getElementById('contact-message')?.value || '').trim();
 
             if (!name || !email || !message) {
+              e.preventDefault();
               setMsg('Por favor completa todos los campos obligatorios.', 'error');
               return;
             }
 
             if (window.location.protocol === 'file:') {
+              e.preventDefault();
               setMsg(
-                'Estás abriendo el archivo de forma local (<code>file://</code>). Súbelo a GitHub Pages o ábrelo con Live Server para que FormSubmit envíe el correo, o escríbeme directo a <a href="mailto:jeremyqr54@gmail.com" class="underline text-emerald-300">jeremyqr54@gmail.com</a>.',
+                'Estás abriendo el archivo de forma local (<code>file://</code>). Ábrelo desde tu enlace de GitHub Pages para que FormSubmit envíe el correo.',
                 'error'
               );
               return;
             }
 
-            setLoading(true);
-            setMsg('Enviando tu mensaje...', 'info');
-
-            const subjectLine = customSubject
-              ? `Portafolio (${name}): ${customSubject}`
-              : `Nuevo mensaje del Portafolio - ${name}`;
-
-            try {
-              const response = await fetch('https://formsubmit.co/ajax/jeremyqr54@gmail.com', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json',
-                },
-                body: JSON.stringify({
-                  name: name,
-                  email: email,
-                  asunto: customSubject || 'Contacto desde Portafolio',
-                  message: message,
-                  _subject: subjectLine,
-                  _template: 'table',
-                  _captcha: 'false',
-                }),
-              });
-
-              const data = await response.json().catch(() => ({}));
-
-              if (response.ok && (data.success === 'true' || data.success === true || response.status === 200)) {
-                setMsg('¡Mensaje enviado correctamente! Te responderé pronto a tu correo.', 'success');
-                form.reset();
-              } else {
-                const detail = data.message ? ` (${data.message})` : '';
-                setMsg(
-                  `No se pudo completar el envío automático${detail}. Puedes escribirme directamente a <a href="mailto:jeremyqr54@gmail.com" class="underline text-emerald-300">jeremyqr54@gmail.com</a>.`,
-                  'error'
-                );
-              }
-            } catch (err) {
-              setMsg(
-                'Hubo un error de conexión al enviar el mensaje. Intenta de nuevo o escríbeme directo a <a href="mailto:jeremyqr54@gmail.com" class="underline text-emerald-300">jeremyqr54@gmail.com</a>.',
-                'error'
-              );
-            } finally {
-              setLoading(false);
+            if (hiddenSubject) {
+              hiddenSubject.value = customSubject
+                ? `Portafolio (${name}): ${customSubject}`
+                : `Nuevo mensaje del Portafolio - ${name}`;
             }
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitBtnText) submitBtnText.textContent = 'Enviando mensaje...';
+            if (submitBtnIcon) submitBtnIcon.className = 'fas fa-circle-notch fa-spin';
+            setMsg('Enviando tu mensaje...', 'info');
+            // Envío POST nativo del navegador para evitar bloqueos CORS/adblock en AJAX
           });
         }
       })();
