@@ -341,83 +341,19 @@ a, button, input, textarea, select {
 }
 
 /* ==========================================================================
-   CINEMATIC CURTAIN VIEW TRANSITION (~350ms total, 60fps GPU transform)
+   3D VORTEX FRAGMENT TRANSITION CANVAS (60fps, DPR-scaled, 0% idle CPU)
    ========================================================================== */
-.curtain-overlay {
+.vortex-canvas {
   position: fixed;
   inset: 0;
-  z-index: 130;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
   pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at 50% 50%, #0E1019 0%, #05060A 74%);
-  transform: translate3d(0, 102%, 0);
-  will-change: transform;
+  display: block;
 }
 
-.curtain-overlay::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 5%, var(--crimson) 35%, #FF6B81 50%, var(--electric) 68%, transparent 95%);
-  box-shadow: 0 0 22px 2px rgba(255, 42, 75, 0.7);
-}
-
-.curtain-overlay::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent 10%, rgba(255, 42, 75, 0.55) 50%, transparent 90%);
-}
-
-.curtain-monogram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 1rem;
-  background-color: rgba(255, 42, 75, 0.14);
-  border: 1px solid rgba(255, 42, 75, 0.45);
-  color: #FFFFFF;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  box-shadow: 0 0 36px -6px rgba(255, 42, 75, 0.6);
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 120ms var(--ease-tactile), transform 140ms var(--ease-cinematic);
-}
-
-.curtain-overlay.is-entering {
-  transform: translate3d(0, 0%, 0);
-  transition: transform 165ms var(--ease-cinematic);
-}
-
-.curtain-overlay.is-entering .curtain-monogram {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.curtain-overlay.is-exiting {
-  transform: translate3d(0, -102%, 0);
-  transition: transform 185ms var(--ease-cinematic);
-}
-
-.curtain-overlay.is-exiting .curtain-monogram {
-  opacity: 0;
-  transform: scale(1.06);
-}
-
-/* SPA View Container & Staggered Fade-Up Reveal */
+/* SPA View Container & Smooth Reveal */
 .spa-view {
   display: none;
 }
@@ -427,7 +363,7 @@ a, button, input, textarea, select {
 }
 
 .spa-view.is-crossfading {
-  animation: viewCrossfade 160ms var(--ease-tactile) both;
+  animation: viewCrossfade 180ms var(--ease-cinematic) both;
 }
 
 @keyframes viewCrossfade {
@@ -438,8 +374,8 @@ a, button, input, textarea, select {
 .spa-view.is-active [data-stagger] {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
-  animation: staggerFadeUp 360ms var(--ease-cinematic) forwards;
-  animation-delay: calc(var(--stagger-i, 0) * 55ms);
+  animation: staggerFadeUp 340ms var(--ease-cinematic) forwards;
+  animation-delay: calc(var(--stagger-i, 0) * 50ms);
 }
 
 @keyframes staggerFadeUp {
@@ -971,7 +907,7 @@ textarea.field-input[aria-invalid="true"] {
     transition-duration: 0.01ms !important;
   }
 
-  .curtain-overlay {
+  .vortex-canvas {
     display: none !important;
   }
 

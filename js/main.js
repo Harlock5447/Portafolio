@@ -2,7 +2,7 @@
    Jeremy QR · App-Like SPA Controller (Cinematic Neo-Noir Studio)
    - 5 Views synced with browser hash history (Back/Forward support)
    - Physically sliding Dock indicator (desktop & mobile bottom dock)
-   - 350ms Cinematic Curtain transition (or instant crossfade if reduced motion)
+   - 60fps 3D Vortex Fragment Canvas transition (~720ms, 0% idle CPU)
    - FLIP-inspired Morphing Project Detail Modal
    - Magnetic CTAs, Spotlight border lighting, Tech Filters & Web3Forms
    ========================================================================== */
@@ -43,12 +43,13 @@
   const desktopIndicator = document.getElementById('dock-indicator');
   const mobileTrack = document.getElementById('mobile-dock-inner');
   const mobileIndicator = document.getElementById('mobile-dock-indicator');
-  const curtain = document.getElementById('curtain-overlay');
+  const vortexCanvas = document.getElementById('vortex-transition');
+  const vortexCtx = vortexCanvas ? vortexCanvas.getContext('2d') : null;
   const rootEl = document.documentElement;
 
   let currentView = null;
   let isTransitioning = false;
-  let queuedView = null;
+  let vortexRafId = null;
 
   /* 1. Sliding Dock Indicator Positioner (Desktop & Mobile) */
   function positionIndicator(track, indicator, activeLink) {
@@ -116,15 +117,248 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  /* 2. Cinematic 350ms Curtain Transition Between Views */
+  /* 2. 60fps High-Density 3D Vortex Micro-Square Transition (~700ms, 0% idle CPU) */
+  const VORTEX_DURATION = 700;
+  const VORTEX_SWAP_MS = 340;
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function easeInCubic(t) {
+    return t * t * t;
+  }
+
+  function easeInOutQuad(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function pickFragmentStyle() {
+    const r = Math.random();
+    // ~9% fine luminous crimson & electric-blue glints (5.5% crimson, 3.5% electric)
+    if (r < 0.055) {
+      return {
+        fill: '#FF2A4B',
+        stroke: 'rgba(255, 175, 190, 0.35)',
+        glow: true,
+      };
+    }
+    if (r < 0.09) {
+      return {
+        fill: '#38BDF8',
+        stroke: 'rgba(186, 230, 253, 0.32)',
+        glow: true,
+      };
+    }
+    // ~91% refined deep obsidian/slate dark squares (minimal or zero border noise)
+    if (r < 0.51) {
+      return { fill: '#05060A', stroke: null, glow: false };
+    }
+    if (r < 0.82) {
+      return { fill: '#0B0E17', stroke: null, glow: false };
+    }
+    return {
+      fill: '#12172A',
+      stroke: 'rgba(255, 255, 255, 0.045)',
+      glow: false,
+    };
+  }
+
+  function createVortexFragments(width, height) {
+    const isMobile = width < 768;
+    // Strict 1:1 square micro-tiles: 26px on desktop (~56x35), 28px on mobile
+    const cellSize = isMobile ? 28 : 26;
+    const cols = Math.ceil(width / cellSize);
+    const rows = Math.ceil(height / cellSize);
+    const offsetX = (width - cols * cellSize) * 0.5;
+    const offsetY = (height - rows * cellSize) * 0.5;
+    const tileSize = cellSize * 1.08;
+    const fragments = [];
+
+    for (let row = 0; row < rows; row++) {
+      const ny = rows > 1 ? (row / (rows - 1) - 0.5) * 2 : 0; // -1 (top) to +1 (bottom)
+      const cy = offsetY + (row + 0.5) * cellSize;
+
+      for (let col = 0; col < cols; col++) {
+        const nx = cols > 1 ? col / (cols - 1) : 0.5; // 0 (left) to 1 (right)
+        const cx = offsetX + (col + 0.5) * cellSize;
+        const style = pickFragmentStyle();
+
+        // Progressive organic right-to-left cyclone wave
+        const waveDelay = Math.max(
+          0,
+          (1 - nx) * 185 + Math.abs(ny) * 28 + (Math.random() - 0.5) * 34
+        );
+        const maxSafeLife = Math.max(330, VORTEX_DURATION - waveDelay - 12);
+        const life = Math.min(maxSafeLife, 430 + Math.random() * 75);
+        const swirlDir = ny === 0 ? (Math.random() < 0.5 ? -1 : 1) : Math.sign(ny);
+        const speedVar = 0.82 + Math.random() * 0.42;
+
+        fragments.push({
+          cx,
+          cy,
+          size: tileSize,
+          half: tileSize * 0.5,
+          delay: waveDelay,
+          life,
+          enterShiftX: (80 + (1 - nx) * 85 + Math.random() * 65) * speedVar,
+          enterShiftY: (-ny * (48 + Math.random() * 58) + swirlDir * (20 + Math.random() * 28)) * speedVar,
+          exitShiftX: -(210 + (1 - nx) * 210 + Math.random() * 150) * speedVar,
+          exitShiftY: (ny * (95 + Math.random() * 95) + Math.sin(nx * Math.PI) * swirlDir * 60) * speedVar,
+          rotStart: (0.45 + Math.random() * 1.15) * swirlDir,
+          rotEnd: -(1.2 + Math.random() * 2.8) * swirlDir,
+          flipSpeed: 1.7 + Math.random() * 2.1,
+          flipPhase: Math.random() * Math.PI,
+          swirlAmp: (16 + Math.random() * 34) * swirlDir,
+          fill: style.fill,
+          stroke: style.stroke,
+          glow: style.glow,
+        });
+      }
+    }
+
+    return fragments;
+  }
+
+  function runVortexTransition(targetView) {
+    if (!vortexCanvas || !vortexCtx) {
+      activateViewDOM(targetView, true);
+      return;
+    }
+
+    if (vortexRafId) {
+      window.cancelAnimationFrame(vortexRafId);
+      vortexRafId = null;
+    }
+
+    isTransitioning = true;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    vortexCanvas.width = Math.round(width * dpr);
+    vortexCanvas.height = Math.round(height * dpr);
+
+    const fragments = createVortexFragments(width, height);
+    const total = fragments.length;
+    const startTime = performance.now();
+    let swapped = false;
+
+    const renderFrame = (now) => {
+      const elapsed = now - startTime;
+
+      // Swap view invisibly at peak vortex density (~340ms)
+      if (!swapped && elapsed >= VORTEX_SWAP_MS) {
+        swapped = true;
+        activateViewDOM(targetView, false);
+      }
+
+      // Reset transform for full-frame clear & subtle flicker-free veil
+      vortexCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      vortexCtx.globalAlpha = 1;
+      vortexCtx.clearRect(0, 0, width, height);
+
+      const globalP = Math.min(1, elapsed / VORTEX_DURATION);
+      const veilAlpha = Math.pow(Math.sin(globalP * Math.PI), 2.15) * 0.9;
+      if (veilAlpha > 0.005) {
+        vortexCtx.fillStyle = `rgba(5, 6, 10, ${veilAlpha.toFixed(3)})`;
+        vortexCtx.fillRect(0, 0, width, height);
+      }
+
+      vortexCtx.lineWidth = 0.5;
+
+      // Direct setTransform inner loop (zero save/restore allocations -> solid 60fps)
+      for (let i = 0; i < total; i++) {
+        const f = fragments[i];
+        const localMs = elapsed - f.delay;
+        if (localMs <= 0 || localMs >= f.life) continue;
+
+        const u = localMs / f.life;
+        let x, y, scale, alpha, rot, flipCos;
+
+        if (u < 0.5) {
+          const p = easeOutCubic(u * 2);
+          const inv = 1 - p;
+          const arc = Math.sin(p * Math.PI);
+          x = f.cx + f.enterShiftX * inv;
+          y = f.cy + f.enterShiftY * inv + f.swirlAmp * arc;
+          scale = 0.22 + 0.94 * p;
+          alpha = p < 0.65 ? p * 1.54 : 1;
+          rot = f.rotStart * inv;
+          flipCos = Math.cos(inv * f.flipSpeed + f.flipPhase * inv);
+        } else {
+          const tOut = (u - 0.5) * 2;
+          const p = easeInCubic(tOut);
+          const arc = Math.sin(p * Math.PI);
+          x = f.cx + f.exitShiftX * p;
+          y = f.cy + f.exitShiftY * p - f.swirlAmp * 1.25 * arc;
+          scale = 1.16 - 1.0 * easeInOutQuad(tOut);
+          alpha = 1 - p * 1.18;
+          rot = f.rotEnd * p;
+          flipCos = Math.cos(p * f.flipSpeed * 1.4);
+        }
+
+        if (alpha <= 0.015 || scale <= 0.05) continue;
+
+        const absFlip = Math.abs(flipCos);
+        const sx = scale * (0.24 + 0.76 * absFlip) * dpr;
+        const sy = scale * (0.9 + 0.14 * (1 - absFlip)) * dpr;
+        const cosR = Math.cos(rot);
+        const sinR = Math.sin(rot);
+
+        vortexCtx.setTransform(
+          cosR * sx,
+          sinR * sx,
+          -sinR * sy,
+          cosR * sy,
+          x * dpr,
+          y * dpr
+        );
+
+        vortexCtx.globalAlpha = f.glow ? alpha * 0.9 : alpha;
+        vortexCtx.fillStyle = f.fill;
+        vortexCtx.fillRect(-f.half, -f.half, f.size, f.size);
+
+        if (f.stroke) {
+          vortexCtx.strokeStyle = f.stroke;
+          vortexCtx.strokeRect(-f.half, -f.half, f.size, f.size);
+        }
+      }
+
+      if (elapsed < VORTEX_DURATION) {
+        vortexRafId = window.requestAnimationFrame(renderFrame);
+      } else {
+        if (!swapped) {
+          activateViewDOM(targetView, false);
+        }
+        vortexCtx.setTransform(1, 0, 0, 1, 0, 0);
+        vortexCtx.globalAlpha = 1;
+        vortexCtx.clearRect(0, 0, vortexCanvas.width, vortexCanvas.height);
+        vortexRafId = null;
+        isTransitioning = false;
+      }
+    };
+
+    vortexRafId = window.requestAnimationFrame(renderFrame);
+  }
+
   function navigateToView(targetView, pushHash = true) {
     const view = VIEWS.includes(targetView) ? targetView : 'inicio';
+
+    // Block overlapping clicks while vortex transition is active
+    if (isTransitioning) {
+      return;
+    }
 
     if (pushHash) {
       const desiredHash = `#${view}`;
       if (window.location.hash !== desiredHash) {
         try {
-          window.history.pushState({ view }, '', `${window.location.pathname}${window.location.search}${desiredHash}`);
+          window.history.pushState(
+            { view },
+            '',
+            `${window.location.pathname}${window.location.search}${desiredHash}`
+          );
         } catch (_) {
           window.location.hash = view;
         }
@@ -136,53 +370,16 @@
       return;
     }
 
-    // Immediate slide of dock pill so UI responds instantaneously
+    // Immediately slide the Dock indicator for instant tactile response
     syncDockUI(view);
 
-    // Initial load or reduced motion: instant clean reveal / crossfade
-    if (!currentView || prefersReduced || !curtain) {
+    // Initial load or reduced motion: fast 180ms crossfade instead of vortex
+    if (!currentView || prefersReduced || !vortexCanvas || !vortexCtx) {
       activateViewDOM(view, Boolean(currentView));
       return;
     }
 
-    if (isTransitioning) {
-      queuedView = view;
-      return;
-    }
-
-    isTransitioning = true;
-    curtain.classList.remove('is-exiting');
-    // Reset to below viewport without transition
-    curtain.style.transition = 'none';
-    curtain.style.transform = 'translate3d(0, 102%, 0)';
-    void curtain.offsetWidth;
-    curtain.style.transition = '';
-    curtain.style.transform = '';
-
-    // Phase 1: Curtain sweeps up to cover screen (~165ms)
-    curtain.classList.add('is-entering');
-
-    window.setTimeout(() => {
-      // Swap view invisibly behind the curtain
-      activateViewDOM(view, false);
-
-      // Phase 2: Curtain sweeps upward off-screen (~185ms) -> ~350ms total
-      curtain.classList.remove('is-entering');
-      curtain.classList.add('is-exiting');
-
-      window.setTimeout(() => {
-        curtain.classList.remove('is-exiting');
-        isTransitioning = false;
-
-        if (queuedView && queuedView !== currentView) {
-          const next = queuedView;
-          queuedView = null;
-          navigateToView(next, false);
-        } else {
-          queuedView = null;
-        }
-      }, 190);
-    }, 165);
+    runVortexTransition(view);
   }
 
   function resolveViewFromHash() {
