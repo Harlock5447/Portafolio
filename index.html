@@ -1,572 +1,1796 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Jeremy QR · Desarrollador Web</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05060A" />
+    <meta
+      name="description"
+      content="Portafolio de Jeremy Quispitira — Desarrollador Web Full-Stack en Lima, Perú. Proyectos lanzados: PulseRadar y Eduardo Transporte Privado."
+    />
+    <title>Jeremy Quispitira · Desarrollador Web Full-Stack</title>
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              obsidian: "#070A0D",
-              surface: "#0E1318",
-              emeraldAccent: "#10B981",
-              tealAccent: "#2DD4BF",
-              amberAccent: "#F59E0B",
+              noir: '#05060A',
+              crimson: '#FF2A4B',
+              electric: '#38BDF8',
             },
             fontFamily: {
+              display: ['Space Grotesk', 'system-ui', 'sans-serif'],
               sans: ['Inter', 'system-ui', 'sans-serif'],
               mono: ['JetBrains Mono', 'monospace'],
-            },
-            animation: {
-              blob: 'blob 9s infinite ease-in-out',
-              'float-slow': 'floatSlow 6s ease-in-out infinite',
-            },
-            keyframes: {
-              blob: {
-                '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
-                '33%': { transform: 'translate(28px, -42px) scale(1.08)' },
-                '66%': { transform: 'translate(-22px, 24px) scale(0.94)' },
-              },
-              floatSlow: {
-                '0%, 100%': { transform: 'translateY(0px)' },
-                '50%': { transform: 'translateY(-8px)' },
-              },
             },
           },
         },
       };
     </script>
-    <style>
-      :root {
-        color-scheme: dark;
-      }
-      body {
-        background-color: #070A0D;
-        background-image:
-          radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
-          linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-        background-size: 32px 32px, 64px 64px, 64px 64px;
-        color: #9CA3AF;
-        overflow-x: hidden;
-      }
-      .glass {
-        background: rgba(14, 19, 24, 0.72);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-      }
-      .glass-hover {
-        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-      }
-      .glass-hover:hover {
-        transform: translateY(-4px);
-        border-color: rgba(16, 185, 129, 0.42);
-        box-shadow: 0 20px 45px -18px rgba(16, 185, 129, 0.22);
-      }
-      .text-gradient {
-        background: linear-gradient(95deg, #34D399 0%, #2DD4BF 55%, #10B981 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-      .btn-emerald {
-        background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
-        color: #04130D;
-        font-weight: 700;
-        transition: all 0.25s ease;
-        box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.45);
-      }
-      .btn-emerald:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.08);
-        box-shadow: 0 12px 28px -6px rgba(45, 212, 191, 0.55);
-      }
-      .tech-card {
-        background: rgba(14, 19, 24, 0.65);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        transition: all 0.3s ease;
-      }
-      .tech-card:hover {
-        transform: translateY(-5px);
-        background: rgba(16, 185, 129, 0.08);
-        border-color: rgba(16, 185, 129, 0.45);
-        box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.25);
-      }
-      .tech-card i {
-        transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
-      }
-      .tech-card:hover i {
-        transform: scale(1.1);
-        filter: grayscale(0%) !important;
-        opacity: 1 !important;
-      }
-      .input-glass {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        color: #F9FAFB;
-        transition: all 0.25s ease;
-      }
-      .input-glass:focus {
-        background: rgba(16, 185, 129, 0.05);
-        border-color: #10B981;
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
-      }
-      .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-      }
-      .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .nav-active {
-        color: #FFFFFF;
-        font-weight: 600;
-        position: relative;
-      }
-      .nav-active::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -6px;
-        height: 2px;
-        border-radius: 9999px;
-        background: linear-gradient(90deg, #10B981, #2DD4BF);
-      }
-    </style>
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body class="min-h-screen flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
-    <!-- Ambient Obsidian & Emerald Glow -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-      <div class="absolute -top-24 left-1/5 w-[420px] h-[420px] bg-emerald-600/20 rounded-full filter blur-[140px] animate-blob"></div>
-      <div class="absolute top-1/3 right-0 w-[380px] h-[380px] bg-teal-500/15 rounded-full filter blur-[140px] animate-blob" style="animation-delay: 2.5s;"></div>
-      <div class="absolute -bottom-32 left-1/3 w-[360px] h-[360px] bg-amber-500/10 rounded-full filter blur-[140px] animate-blob" style="animation-delay: 5s;"></div>
+
+  <body class="min-h-screen flex flex-col">
+    <a href="#app-main" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Cuadrícula arquitectónica sutil + Halos ambientales dinámicos -->
+    <div class="noir-grid" aria-hidden="true"></div>
+    <div class="ambient-stage" aria-hidden="true">
+      <div class="ambient-halo ambient-halo-crimson"></div>
+      <div class="ambient-halo ambient-halo-electric"></div>
     </div>
-    <header class="fixed w-full top-0 z-50 glass border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
-        <a href="index.html" class="flex items-center gap-2.5 text-xl md:text-2xl font-extrabold tracking-tight text-white hover:opacity-90 transition">
-          <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 font-mono text-sm">JQ</span>
-          <span>JEREMY <span class="text-gradient">QR</span></span>
+
+    <!-- Cortina Cinematográfica para transiciones entre vistas (~350ms) -->
+    <div id="curtain-overlay" class="curtain-overlay" aria-hidden="true">
+      <div class="curtain-monogram" translate="no">JQ</div>
+    </div>
+
+    <!-- Barra de Navegación Flotante estilo Dock (Escritorio + Cabecera móvil) -->
+    <header class="dock-wrap">
+      <div class="dock-shell rounded-2xl md:rounded-full px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+        <a
+          href="#inicio"
+          data-view-nav="inicio"
+          class="flex items-center gap-2.5 text-slate-100 hover:text-white transition-colors shrink-0"
+          translate="no"
+        >
+          <span
+            class="w-8 h-8 rounded-full bg-[#FF2A4B]/15 border border-[#FF2A4B]/45 flex items-center justify-center font-display text-xs font-bold text-[#FF2A4B]"
+            aria-hidden="true"
+            >JQ</span
+          >
+          <span class="font-display text-base font-bold tracking-tight">
+            Jeremy <span class="text-[#FF2A4B]">QR</span>
+          </span>
         </a>
 
+        <!-- Dock deslizable (Escritorio) -->
         <nav class="hidden md:block" aria-label="Navegación principal">
-          <ul class="flex items-center space-x-8 text-sm font-medium">
-          <li><a class="nav-active" href="index.html">Inicio</a></li>
-          <li><a class="text-gray-400 hover:text-white transition" href="about.html">Sobre mí</a></li>
-          <li><a class="text-gray-400 hover:text-white transition" href="tecnologias.html">Tecnologías</a></li>
-          <li><a class="text-gray-400 hover:text-white transition" href="portafolio.html">Portafolio</a></li>
-          </ul>
-        </nav>
-
-        <div class="hidden md:flex items-center gap-4">
-          <div class="flex items-center gap-3 pr-2 border-r border-white/10 text-gray-400">
-            <a href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-emerald-400 transition transform hover:scale-110">
-              <i class="fab fa-github text-lg"></i>
+          <div id="dock-nav-track" class="dock-nav-track">
+            <span id="dock-indicator" class="dock-indicator" aria-hidden="true"></span>
+            <a href="#inicio" data-view-nav="inicio" data-view-link="inicio" class="dock-link is-active" aria-current="page">
+              Inicio
             </a>
-            <a href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-teal-300 transition transform hover:scale-110">
-              <i class="fab fa-linkedin text-lg"></i>
+            <a href="#portafolio" data-view-nav="portafolio" data-view-link="portafolio" class="dock-link">
+              Portafolio
+            </a>
+            <a href="#sobre-mi" data-view-nav="sobre-mi" data-view-link="sobre-mi" class="dock-link">
+              Sobre mí
+            </a>
+            <a href="#tecnologias" data-view-nav="tecnologias" data-view-link="tecnologias" class="dock-link">
+              Tecnologías
+            </a>
+            <a href="#contacto" data-view-nav="contacto" data-view-link="contacto" class="dock-link">
+              Contacto
             </a>
           </div>
-          <a href="contactame.html" class="btn-emerald px-5 py-2.5 rounded-xl text-sm">
+        </nav>
+
+        <!-- Redes & CTA rápido -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1 pr-2 border-r border-white/10">
+            <a
+              href="https://github.com/Harlock5447"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub de Jeremy Quispitira"
+              class="w-8 h-8 rounded-full btn-ghost"
+            >
+              <i class="fab fa-github text-sm" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/jerquispitira/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn de Jeremy Quispitira"
+              class="w-8 h-8 rounded-full btn-ghost"
+            >
+              <i class="fab fa-linkedin-in text-sm" aria-hidden="true"></i>
+            </a>
+          </div>
+          <a
+            href="#contacto"
+            data-view-nav="contacto"
+            class="btn-primary px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm"
+          >
             Contrátame
           </a>
         </div>
-
-        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-200 hover:border-emerald-500/40 transition">
-          <i class="fas fa-bars text-lg" id="mobile-menu-icon"></i>
-        </button>
-      </div>
-
-      <!-- Menú móvil -->
-      <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0A0F14]/95 backdrop-blur-xl px-6 py-4 space-y-2">
-          <a class="block px-4 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/25" href="index.html">Inicio</a>
-          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="about.html">Sobre mí</a>
-          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="tecnologias.html">Tecnologías</a>
-          <a class="block px-4 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition" href="portafolio.html">Portafolio</a>
-        <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-4 text-gray-400 pl-2">
-            <a href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition"><i class="fab fa-github text-xl"></i></a>
-            <a href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition"><i class="fab fa-linkedin text-xl"></i></a>
-          </div>
-          <a href="contactame.html" class="btn-emerald px-5 py-2.5 rounded-xl text-sm">Contrátame</a>
-        </div>
       </div>
     </header>
-    <main class="flex-1 max-w-7xl w-full mx-auto px-6 md:px-10 pt-32 pb-24 space-y-28">
 
-      <!-- HERO -->
-      <section class="min-h-[72vh] flex flex-col-reverse lg:flex-row items-center justify-between gap-14">
-        <div class="text-center lg:text-left max-w-2xl reveal active">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 text-xs font-mono font-medium tracking-wider text-emerald-300 uppercase bg-emerald-500/10 rounded-full border border-emerald-500/25">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Disponible para proyectos y colaboraciones
-          </div>
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 leading-[1.1] tracking-tight">
-            Hola, soy <br />
-            <span class="text-gradient">Jeremy Quispitira</span>
-          </h1>
-          <p class="text-lg md:text-xl text-gray-400 mb-8 leading-relaxed">
-            Desarrollador Web enfocado en crear aplicaciones <span class="text-white font-medium">rápidas</span>, <span class="text-white font-medium">limpias</span> y <span class="text-white font-medium">listas para producción</span>. Transformo ideas reales en experiencias digitales modernas.
-          </p>
+    <!-- Dock inferior flotante ergonómico para móvil (< 768px) -->
+    <nav class="mobile-dock-bar md:hidden" aria-label="Navegación móvil">
+      <div id="mobile-dock-inner" class="mobile-dock-inner">
+        <span id="mobile-dock-indicator" class="mobile-dock-indicator" aria-hidden="true"></span>
+        <a href="#inicio" data-view-nav="inicio" data-view-link="inicio" class="mobile-dock-link is-active" aria-current="page">
+          <i class="fas fa-house text-xs" aria-hidden="true"></i>
+          <span>Inicio</span>
+        </a>
+        <a href="#portafolio" data-view-nav="portafolio" data-view-link="portafolio" class="mobile-dock-link">
+          <i class="fas fa-briefcase text-xs" aria-hidden="true"></i>
+          <span>Proyectos</span>
+        </a>
+        <a href="#sobre-mi" data-view-nav="sobre-mi" data-view-link="sobre-mi" class="mobile-dock-link">
+          <i class="fas fa-user text-xs" aria-hidden="true"></i>
+          <span>Sobre mí</span>
+        </a>
+        <a href="#tecnologias" data-view-nav="tecnologias" data-view-link="tecnologias" class="mobile-dock-link">
+          <i class="fas fa-layer-group text-xs" aria-hidden="true"></i>
+          <span>Stack</span>
+        </a>
+        <a href="#contacto" data-view-nav="contacto" data-view-link="contacto" class="mobile-dock-link">
+          <i class="fas fa-paper-plane text-xs" aria-hidden="true"></i>
+          <span>Contacto</span>
+        </a>
+      </div>
+    </nav>
 
-          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
-            <a href="portafolio.html" class="btn-emerald text-center px-8 py-3.5 rounded-xl text-sm inline-flex items-center justify-center gap-2">
-              Ver Portafolio <i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="https://transportador.online" target="_blank" rel="noopener noreferrer" class="glass text-center text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:border-emerald-500/45 hover:bg-emerald-500/10 transition inline-flex items-center justify-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              Ver proyecto en vivo
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0">
-            <div class="glass rounded-2xl p-3.5 text-center lg:text-left">
-              <p class="font-mono text-lg font-bold text-white">Full-Stack</p>
-              <p class="text-xs text-gray-400">Frontend & Backend</p>
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS SPA -->
+    <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-20">
+      <!-- ==============================================================
+           VISTA 1: INICIO (#inicio)
+           ============================================================== -->
+      <section id="view-inicio" class="spa-view is-active space-y-20" aria-label="Inicio">
+        <!-- Hero -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-2 sm:pt-4">
+          <div class="lg:col-span-7 space-y-7">
+            <div data-stagger style="--stagger-i: 0">
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Disponible para proyectos y colaboraciones</span>
+              </div>
             </div>
-            <div class="glass rounded-2xl p-3.5 text-center lg:text-left">
-              <p class="font-mono text-lg font-bold text-emerald-400">En vivo</p>
-              <p class="text-xs text-gray-400">transportador.online</p>
+
+            <div class="space-y-4" data-stagger style="--stagger-i: 1">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-bold text-slate-50 leading-[1.06]">
+                Hola, soy <br />
+                Jeremy <span class="text-[#FF2A4B]">Quispitira</span>
+              </h1>
+              <p class="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed">
+                Desarrollador Web Full-Stack enfocado en crear aplicaciones
+                <span class="text-slate-100 font-medium">rápidas</span>,
+                <span class="text-slate-100 font-medium">limpias</span> y
+                <span class="text-slate-100 font-medium">listas para producción</span>.
+                Transformo ideas reales en experiencias digitales modernas.
+              </p>
             </div>
-            <div class="glass rounded-2xl p-3.5 text-center lg:text-left">
-              <p class="font-mono text-lg font-bold text-teal-300">Lima, PE</p>
-              <p class="text-xs text-gray-400">Remoto / Local</p>
+
+            <div class="flex flex-wrap items-center gap-3.5" data-stagger style="--stagger-i: 2">
+              <a
+                href="#portafolio"
+                data-view-nav="portafolio"
+                class="btn-primary magnetic-btn px-6 py-3.5 rounded-xl text-sm"
+              >
+                <span>Ver Portafolio</span>
+                <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+              </a>
+              <a
+                href="#contacto"
+                data-view-nav="contacto"
+                class="btn-secondary magnetic-btn px-6 py-3.5 rounded-xl text-sm"
+              >
+                <span>Contáctame</span>
+              </a>
+            </div>
+
+            <!-- Métricas de perfil -->
+            <div class="grid grid-cols-3 gap-3.5 pt-1 max-w-lg" data-stagger style="--stagger-i: 3">
+              <div class="spotlight-card rounded-2xl p-4">
+                <p class="text-xs text-slate-400">Especialidad</p>
+                <p class="font-display text-base sm:text-lg font-bold text-slate-100 mt-1">
+                  Full-Stack
+                </p>
+                <p class="text-xs text-slate-400 mt-0.5">Frontend &amp; Backend</p>
+              </div>
+              <div class="spotlight-card rounded-2xl p-4">
+                <p class="text-xs text-slate-400">Proyectos</p>
+                <p class="font-display text-base sm:text-lg font-bold text-emerald-400 mt-1 tabular-nums">
+                  2 Lanzados
+                </p>
+                <p class="text-xs text-slate-400 mt-0.5">Apps activas</p>
+              </div>
+              <div class="spotlight-card rounded-2xl p-4">
+                <p class="text-xs text-slate-400">Ubicación</p>
+                <p class="font-display text-base sm:text-lg font-bold text-sky-300 mt-1">
+                  Lima, PE
+                </p>
+                <p class="text-xs text-slate-400 mt-0.5">Remoto / Local</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foto con halo rojo/azul y spotlight en borde -->
+          <div class="lg:col-span-5" data-stagger style="--stagger-i: 2">
+            <div class="portrait-stage max-w-sm mx-auto lg:ml-auto lg:mr-0">
+              <div class="portrait-aura" aria-hidden="true"></div>
+              <div class="portrait-frame spotlight-card">
+                <div class="portrait-image-wrap aspect-[4/4.6]">
+                  <img
+                    src="img/imagen_por.png"
+                    alt="Retrato de Jeremy Quispitira bajo iluminación neo-noir roja y azul"
+                    width="1024"
+                    height="1536"
+                    fetchpriority="high"
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div class="flex items-center justify-between px-2.5 pt-3.5 pb-1 text-sm">
+                  <span class="font-display font-semibold text-slate-100">Jeremy Quispitira</span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                    Disponible
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="relative group reveal active animate-float-slow">
-          <div class="absolute -inset-2 bg-gradient-to-tr from-emerald-500 via-teal-400 to-amber-400/60 rounded-full blur-2xl opacity-30 group-hover:opacity-55 transition duration-700"></div>
-          <div class="relative w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] rounded-full p-2.5 bg-gradient-to-tr from-emerald-500/40 via-white/10 to-teal-400/40">
-            <div class="w-full h-full rounded-full overflow-hidden bg-[#0E1318] border-4 border-[#070A0D]">
-              <img src="img/imagen_por.png" alt="Jeremy Quispitira" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500 scale-105 group-hover:scale-100" />
+        <!-- Proyectos Publicados (Igualdad de condiciones + Morph al clic) -->
+        <div class="space-y-7" data-stagger style="--stagger-i: 4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="eyebrow">Trabajo Publicado</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-50">
+                Proyectos Lanzados
+              </h2>
             </div>
+            <a
+              href="#portafolio"
+              data-view-nav="portafolio"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-sky-300 hover:text-white transition-colors"
+            >
+              <span>Ver vista Portafolio</span>
+              <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+            </a>
           </div>
-          <div class="hidden sm:flex items-center gap-2.5 glass px-4 py-2.5 rounded-2xl absolute -bottom-3 -left-4 border border-emerald-500/30 shadow-xl">
-            <i class="fas fa-code text-emerald-400"></i>
-            <span class="font-mono text-xs text-gray-200">Código limpio & UI moderna</span>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Tarjeta Inicio: PulseRadar -->
+            <article
+              class="spotlight-card project-morph-card rounded-2xl overflow-hidden group flex flex-col"
+              data-card-modal="pulseradar-modal"
+            >
+              <div class="media-frame aspect-[16/10] border-b border-white/10">
+                <img
+                  src="img/pulseradar.png"
+                  alt="PulseRadar: plataforma de análisis de sentimiento en tiempo real"
+                  width="1200"
+                  height="750"
+                  class="w-full h-full object-cover"
+                />
+                <span class="badge-launched absolute top-4 left-4 bg-[#05060A]/85 backdrop-blur-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                  Lanzado
+                </span>
+              </div>
+
+              <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-5">
+                <div class="space-y-3">
+                  <div>
+                    <h3 class="font-display text-2xl font-bold text-slate-50" translate="no">
+                      PulseRadar
+                    </h3>
+                    <p class="text-sm font-medium text-sky-300 mt-0.5">
+                      Inteligencia de Medios y Análisis de Sentimiento en Tiempo Real
+                    </p>
+                  </div>
+                  <p class="text-sm text-slate-400 leading-relaxed">
+                    Dashboard interactivo que monitorea temas en vivo mediante Google News RSS y WebSockets, calcula polaridad con un motor NLP local y visualiza tendencias con Radar de Polaridad, alertas, Modo Comparativo y Briefing Ejecutivo.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 pt-1" translate="no">
+                    <span class="stack-tag stack-tag-crimson">Python</span>
+                    <span class="stack-tag stack-tag-crimson">FastAPI</span>
+                    <span class="stack-tag stack-tag-cool">WebSockets</span>
+                    <span class="stack-tag">React</span>
+                    <span class="stack-tag">TypeScript</span>
+                    <span class="stack-tag">Recharts</span>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href="https://pulseradar-wheat.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-primary px-4 py-2 rounded-xl text-xs"
+                    >
+                      <span>Demo en vivo</span>
+                      <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                    </a>
+                    <a
+                      href="https://github.com/Harlock5447/pulseradar"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-secondary px-3.5 py-2 rounded-xl text-xs"
+                    >
+                      <i class="fab fa-github" aria-hidden="true"></i>
+                      <span>GitHub</span>
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    data-open-modal="pulseradar-modal"
+                    class="btn-ghost px-3 py-2 rounded-xl text-xs"
+                  >
+                    <i class="fas fa-expand text-sky-400" aria-hidden="true"></i>
+                    <span>Ver detalles</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tarjeta Inicio: Eduardo Transporte Privado -->
+            <article
+              class="spotlight-card project-morph-card rounded-2xl overflow-hidden group flex flex-col"
+              data-card-modal="transporte-modal"
+            >
+              <div class="media-frame aspect-[16/10] border-b border-white/10">
+                <img
+                  src="img/transporte.jpg"
+                  alt="Eduardo - Transporte Privado en Lima"
+                  width="1024"
+                  height="526"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-top"
+                />
+                <span class="badge-launched absolute top-4 left-4 bg-[#05060A]/85 backdrop-blur-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                  Lanzado
+                </span>
+              </div>
+
+              <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-5">
+                <div class="space-y-3">
+                  <div>
+                    <h3 class="font-display text-2xl font-bold text-slate-50">
+                      Eduardo · Transporte Privado
+                    </h3>
+                    <p class="text-sm font-medium text-sky-300 mt-0.5">
+                      Reservas, Cotización con Mapa GPS y Seguimiento en Lima
+                    </p>
+                  </div>
+                  <p class="text-sm text-slate-400 leading-relaxed">
+                    Plataforma web completa de reservas y cotización al instante para transporte privado en Lima Metropolitana y provincias, con mapa GPS, tickets digitales, seguimiento en vivo y WhatsApp directo.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 pt-1" translate="no">
+                    <span class="stack-tag stack-tag-crimson">JS / React</span>
+                    <span class="stack-tag stack-tag-crimson">Tailwind CSS</span>
+                    <span class="stack-tag stack-tag-cool">Node.js &amp; SQL</span>
+                    <span class="stack-tag">Mapas &amp; GPS</span>
+                    <span class="stack-tag">PWA</span>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href="https://transportador.online"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary px-4 py-2 rounded-xl text-xs"
+                  >
+                    <span>Demo en vivo</span>
+                    <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                  </a>
+                  <button
+                    type="button"
+                    data-open-modal="transporte-modal"
+                    class="btn-ghost px-3 py-2 rounded-xl text-xs"
+                  >
+                    <i class="fas fa-expand text-sky-400" aria-hidden="true"></i>
+                    <span>Ver detalles</span>
+                  </button>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- STACK RESUMIDO -->
-      <section class="reveal">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Stack principal</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mt-1">Herramientas & Tecnologías</h2>
+      <!-- ==============================================================
+           VISTA 2: PORTAFOLIO (#portafolio)
+           ============================================================== -->
+      <section id="view-portafolio" class="spa-view space-y-10" aria-label="Portafolio" hidden>
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10"
+          data-stagger
+          style="--stagger-i: 0"
+        >
+          <div class="max-w-2xl space-y-2.5">
+            <span class="eyebrow">Trabajo Publicado</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold text-slate-50">
+              Portafolio
+            </h1>
+            <p class="text-base text-slate-400 leading-relaxed">
+              Haz clic en cualquier tarjeta para expandir la ficha completa con arquitectura, funcionalidades y enlaces en vivo.
+            </p>
           </div>
-          <a href="tecnologias.html" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-teal-300 transition">
-            Explorar stack completo <i class="fas fa-arrow-right text-xs"></i>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="devicon-html5-plain colored text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">HTML5</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="devicon-css3-plain colored text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">CSS3</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="devicon-javascript-plain colored text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">JavaScript</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="devicon-tailwindcss-original colored text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">Tailwind</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="devicon-react-original colored text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">React</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="devicon-nodejs-plain colored text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">Node.js</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="devicon-mysql-plain colored text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">MySQL</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="fas fa-map-location-dot text-emerald-400 text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">Mapas & GPS</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="fas fa-mobile-screen-button text-teal-300 text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">PWA / App</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="fab fa-whatsapp text-emerald-400 text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">WhatsApp API</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="fa-brands fa-php text-[#777bb4] text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">PHP</span>
-          </div>
-          <div class="tech-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2.5">
-            <i class="fa-brands fa-python text-[#3776ab] text-4xl grayscale opacity-80"></i>
-            <span class="text-xs font-mono text-gray-400">Python</span>
+          <div class="glass-card rounded-2xl px-4 py-3 inline-flex items-center gap-3.5 self-start md:self-auto">
+            <span class="font-display text-sm font-semibold text-slate-100 tabular-nums">2 proyectos</span>
+            <span class="w-px h-5 bg-white/10" aria-hidden="true"></span>
+            <span class="badge-launched">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+              Lanzados
+            </span>
           </div>
         </div>
-      </section>
 
-      <!-- PROYECTO DESTACADO + PRÓXIMAMENTE -->
-      <section class="reveal">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Trabajo publicado</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mt-1">Proyectos Destacados</h2>
-            <p class="text-gray-400 mt-2">Proyecto real en funcionamiento y próximos lanzamientos en desarrollo.</p>
-          </div>
-          <a href="portafolio.html" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-teal-300 transition">
-            Ir a Portafolio <i class="fas fa-arrow-right text-xs"></i>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- ÚNICO PROYECTO ACTIVO: Transporte Privado -->
-          <article class="glass glass-hover rounded-3xl overflow-hidden flex flex-col group border border-emerald-500/25">
-            <div class="h-52 overflow-hidden relative bg-[#0B1117]">
-              <img src="img/transporte.jpg" alt="Eduardo - Transporte Privado en Lima" class="w-full h-full object-cover object-top transform group-hover:scale-105 transition duration-700" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0E1318] via-transparent to-transparent"></div>
-              <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono bg-[#070A0D]/85 text-emerald-300 border border-emerald-500/35 backdrop-blur-md">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> EN VIVO
+        <div class="space-y-8">
+          <!-- PulseRadar -->
+          <article
+            class="spotlight-card project-morph-card rounded-2xl overflow-hidden group grid grid-cols-1 lg:grid-cols-12"
+            data-card-modal="pulseradar-modal"
+            data-stagger
+            style="--stagger-i: 1"
+          >
+            <div class="lg:col-span-6 media-frame min-h-[250px] border-b lg:border-b-0 lg:border-r border-white/10">
+              <img
+                src="img/pulseradar.png"
+                alt="PulseRadar: interfaz con Radar de Polaridad y serie temporal de análisis de sentimiento"
+                width="1200"
+                height="750"
+                class="w-full h-full object-cover"
+              />
+              <span class="badge-launched absolute top-4 left-4 bg-[#05060A]/85 backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Lanzado
               </span>
             </div>
 
-            <div class="p-6 flex flex-col flex-1">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition">Eduardo · Transporte Privado</h3>
+            <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="badge-cool">Full-Stack · Real-Time NLP</span>
+                </div>
+                <div>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-50" translate="no">
+                    PulseRadar
+                  </h2>
+                  <p class="text-sm font-medium text-sky-300 mt-1">
+                    Plataforma Full-Stack de Inteligencia de Medios y Análisis de Sentimiento en Tiempo Real
+                  </p>
+                </div>
+                <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                  Dashboard interactivo que monitorea temas en vivo mediante Google News RSS y WebSockets, calcula polaridad con un motor NLP local y visualiza tendencias en tiempo real. Incluye Radar de Polaridad dinámico, serie temporal en picos, alertas de negatividad, Modo Comparativo (A vs. B), Briefing Ejecutivo, Inspector de publicaciones y Modo Demo.
+                </p>
+                <div class="flex flex-wrap gap-1.5" translate="no">
+                  <span class="stack-tag stack-tag-crimson">Python</span>
+                  <span class="stack-tag stack-tag-crimson">FastAPI</span>
+                  <span class="stack-tag stack-tag-cool">WebSockets</span>
+                  <span class="stack-tag">SQLite</span>
+                  <span class="stack-tag">React</span>
+                  <span class="stack-tag">TypeScript</span>
+                  <span class="stack-tag">Tailwind CSS</span>
+                  <span class="stack-tag">Recharts</span>
+                </div>
               </div>
-              <p class="text-sm text-gray-400 leading-relaxed mb-5 flex-1">
-                Plataforma web de reservas y cotización al instante para transporte privado en Lima, con mapa GPS, tickets digitales, seguimiento en vivo y WhatsApp directo.
-              </p>
 
-              <div class="flex flex-wrap gap-1.5 mb-5">
-                <span class="text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">JS / React</span>
-                <span class="text-[11px] font-mono bg-teal-500/10 text-teal-300 border border-teal-500/20 px-2.5 py-0.5 rounded-full">Tailwind</span>
-                <span class="text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2.5 py-0.5 rounded-full">GPS & Mapas</span>
-                <span class="text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">PWA</span>
-              </div>
-
-              <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                <a href="https://transportador.online" target="_blank" rel="noopener noreferrer" class="btn-emerald px-4 py-2 rounded-xl text-xs inline-flex items-center gap-2">
-                  transportador.online <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+              <div class="pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://pulseradar-wheat.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm"
+                >
+                  <span>Demo en vivo</span>
+                  <i class="fas fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
                 </a>
-                <button type="button" data-open-project-modal class="text-xs font-medium text-gray-300 hover:text-emerald-300 transition inline-flex items-center gap-1.5">
-                  <i class="fas fa-circle-info"></i> Detalles
+                <a
+                  href="https://github.com/Harlock5447/pulseradar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm"
+                >
+                  <i class="fab fa-github text-sm" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  data-open-modal="pulseradar-modal"
+                  class="btn-ghost px-3.5 py-2.5 rounded-xl text-xs sm:text-sm"
+                >
+                  <i class="fas fa-expand text-sky-400" aria-hidden="true"></i>
+                  <span>Ver detalles</span>
                 </button>
               </div>
             </div>
           </article>
 
-          <!-- Espacio 2: Próximamente -->
-          <article class="glass rounded-3xl border border-dashed border-white/15 flex flex-col justify-center items-center p-8 text-center min-h-[380px] hover:border-emerald-500/30 transition">
-            <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-5 text-emerald-400/70">
-              <i class="fas fa-hourglass-half text-2xl"></i>
+          <!-- Eduardo Transporte Privado -->
+          <article
+            class="spotlight-card project-morph-card rounded-2xl overflow-hidden group grid grid-cols-1 lg:grid-cols-12"
+            data-card-modal="transporte-modal"
+            data-stagger
+            style="--stagger-i: 2"
+          >
+            <div class="lg:col-span-6 media-frame min-h-[250px] border-b lg:border-b-0 lg:border-r border-white/10">
+              <img
+                src="img/transporte.jpg"
+                alt="Eduardo - Transporte Privado en Lima"
+                width="1024"
+                height="526"
+                loading="lazy"
+                class="w-full h-full object-cover object-top"
+              />
+              <span class="badge-launched absolute top-4 left-4 bg-[#05060A]/85 backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Lanzado
+              </span>
             </div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full mb-3">
-              En desarrollo
-            </span>
-            <h3 class="text-xl font-bold text-white mb-2">Próximamente...</h3>
-            <p class="text-sm text-gray-500 max-w-xs leading-relaxed">
-              Espacio reservado para un nuevo proyecto web en construcción. Muy pronto disponible por aquí.
-            </p>
-          </article>
 
-          <!-- Espacio 3: Próximamente -->
-          <article class="glass rounded-3xl border border-dashed border-white/15 flex flex-col justify-center items-center p-8 text-center min-h-[380px] hover:border-teal-400/30 transition">
-            <div class="w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-5 text-teal-400/70">
-              <i class="fas fa-code-branch text-2xl"></i>
+            <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="badge-cool">Full-Stack · Reservas &amp; GPS</span>
+                  <span class="text-xs text-slate-400">Lima, Perú</span>
+                </div>
+                <div>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-50">
+                    Eduardo · Transporte Privado
+                  </h2>
+                  <p class="text-sm font-medium text-sky-300 mt-1">
+                    Plataforma Web de Cotización al Instante, Mapa GPS y Seguimiento en Vivo
+                  </p>
+                </div>
+                <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                  Aplicación web completa para reservar y cotizar traslados privados en Lima Metropolitana y provincias sin comisiones ni tarifas dinámicas. Integra mapa GPS interactivo, disponibilidad en tiempo real, cuentas de usuario, tickets digitales, seguimiento en vivo del conductor y atención inmediata por WhatsApp.
+                </p>
+                <div class="flex flex-wrap gap-1.5" translate="no">
+                  <span class="stack-tag stack-tag-crimson">HTML / Tailwind</span>
+                  <span class="stack-tag stack-tag-crimson">JavaScript / React</span>
+                  <span class="stack-tag stack-tag-cool">Node.js &amp; SQL</span>
+                  <span class="stack-tag">Mapas &amp; GPS</span>
+                  <span class="stack-tag">PWA</span>
+                  <span class="stack-tag">WhatsApp API</span>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://transportador.online"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm"
+                >
+                  <span>Demo en vivo · transportador.online</span>
+                  <i class="fas fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
+                </a>
+                <button
+                  type="button"
+                  data-open-modal="transporte-modal"
+                  class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm"
+                >
+                  <i class="fas fa-expand text-sky-400" aria-hidden="true"></i>
+                  <span>Ver detalles</span>
+                </button>
+              </div>
             </div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-gray-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full mb-3">
-              Planificado
-            </span>
-            <h3 class="text-xl font-bold text-white mb-2">Próximamente...</h3>
-            <p class="text-sm text-gray-500 max-w-xs leading-relaxed">
-              Trabajando en nuevas ideas y funcionalidades full-stack. ¡Vuelve pronto para verlo en vivo!
-            </p>
           </article>
         </div>
       </section>
 
-      <!-- CTA FINAL -->
-      <section class="reveal">
-        <div class="glass rounded-3xl p-8 md:p-12 border border-emerald-500/20 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
-          <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="max-w-xl text-center md:text-left relative z-10">
-            <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">¿Tienes un proyecto en mente?</h2>
-            <p class="text-gray-400">
-              Podemos diseñar y llevar a producción tu sitio o aplicación web con foco en rendimiento, diseño moderno y facilidad de uso.
-            </p>
+      <!-- ==============================================================
+           VISTA 3: SOBRE MÍ (#sobre-mi)
+           ============================================================== -->
+      <section id="view-sobre-mi" class="spa-view space-y-10" aria-label="Sobre mí" hidden>
+        <div class="max-w-2xl space-y-2.5 pb-6 border-b border-white/10" data-stagger style="--stagger-i: 0">
+          <span class="eyebrow eyebrow-cool">Perfil Profesional</span>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold text-slate-50">
+            Sobre mí &amp; Trayectoria
+          </h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Columna izquierda: Foto + Bio + Disciplinas -->
+          <div class="lg:col-span-5 space-y-5" data-stagger style="--stagger-i: 1">
+            <div class="spotlight-card rounded-2xl p-7 sm:p-8 space-y-5">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 bg-[#05060A] shrink-0">
+                  <img
+                    src="img/imagen_por.png"
+                    alt="Jeremy Quispitira"
+                    width="1024"
+                    height="1536"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <h2 class="font-display text-xl font-bold text-slate-50">Jeremy Quispitira</h2>
+                  <p class="text-xs text-slate-400">Desarrollador Web Full-Stack · Lima, Perú</p>
+                </div>
+              </div>
+
+              <p class="text-base text-slate-200 leading-relaxed">
+                Soy <span class="text-[#FF2A4B] font-semibold">Jeremy Quispitira</span>, desarrollador web en constante evolución. Me apasiona transformar ideas reales en aplicaciones funcionales y claras, cuidando tanto la arquitectura lógica como la experiencia visual del usuario.
+              </p>
+              <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                Mi enfoque combina interfaces limpias, rendimiento y soluciones orientadas a negocio: desde sistemas de reserva y cotización con mapas en tiempo real hasta plataformas web adaptables pensadas para funcionar sin fricción en escritorio y móvil.
+              </p>
+
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="#portafolio" data-view-nav="portafolio" class="btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+                  <span>Ver Portafolio</span>
+                  <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+                </a>
+                <a href="#contacto" data-view-nav="contacto" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+                  <span>Ponte en contacto</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="spotlight-card rounded-2xl p-5 space-y-1.5">
+                <i class="fas fa-laptop-code text-[#FF2A4B] text-base" aria-hidden="true"></i>
+                <h3 class="font-display text-sm font-bold text-slate-100">Frontend</h3>
+                <p class="text-xs text-slate-400">UI &amp; Responsive</p>
+              </div>
+              <div class="spotlight-card rounded-2xl p-5 space-y-1.5">
+                <i class="fas fa-server text-sky-400 text-base" aria-hidden="true"></i>
+                <h3 class="font-display text-sm font-bold text-slate-100">Backend</h3>
+                <p class="text-xs text-slate-400">APIs &amp; Datos</p>
+              </div>
+            </div>
+
+            <div class="spotlight-card rounded-2xl p-5 space-y-3 text-sm">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+                <span class="text-slate-400">Ubicación</span>
+                <span class="text-slate-100 font-medium">Lima, Perú</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">Disponibilidad</span>
+                <span class="badge-launched">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                  Disponible
+                </span>
+              </div>
+            </div>
           </div>
-          <a href="contactame.html" class="btn-emerald px-8 py-4 rounded-xl text-sm shrink-0 relative z-10 inline-flex items-center gap-2">
-            Hablemos ahora <i class="fas fa-paper-plane"></i>
+
+          <!-- Columna derecha: Línea de tiempo -->
+          <div class="lg:col-span-7 relative border-l border-white/10 ml-3 space-y-5" data-stagger style="--stagger-i: 2">
+            <!-- PulseRadar -->
+            <article class="relative pl-7">
+              <span
+                class="absolute -left-[6.5px] top-6 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-[#05060A]"
+                aria-hidden="true"
+              ></span>
+              <div class="spotlight-card rounded-2xl p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="badge-launched">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                    Lanzado
+                  </span>
+                  <div class="flex items-center gap-3.5 text-xs font-medium">
+                    <a
+                      href="https://pulseradar-wheat.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-sky-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <span>Demo en vivo</span>
+                      <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                    </a>
+                    <a
+                      href="https://github.com/Harlock5447/pulseradar"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-slate-400 hover:text-white transition-colors inline-flex items-center gap-1.5"
+                    >
+                      <i class="fab fa-github" aria-hidden="true"></i>
+                      <span>GitHub</span>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-50" translate="no">
+                  PulseRadar · Inteligencia de Medios en Tiempo Real
+                </h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Plataforma full-stack con Python, FastAPI, WebSockets, SQLite, React y TypeScript para monitorear temas en vivo desde Google News RSS, calcular polaridad mediante un motor NLP local y visualizar tendencias con Radar de Polaridad, series temporales, alertas de negatividad, Modo Comparativo (A vs. B) y Briefing Ejecutivo.
+                </p>
+              </div>
+            </article>
+
+            <!-- Eduardo Transporte -->
+            <article class="relative pl-7">
+              <span
+                class="absolute -left-[6.5px] top-6 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-[#05060A]"
+                aria-hidden="true"
+              ></span>
+              <div class="spotlight-card rounded-2xl p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="badge-launched">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                      Lanzado
+                    </span>
+                    <span class="text-xs text-slate-400">2025 – Actualidad</span>
+                  </div>
+                  <a
+                    href="https://transportador.online"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-xs text-sky-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
+                    translate="no"
+                  >
+                    <span>transportador.online</span>
+                    <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                  </a>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-50">
+                  Eduardo · Plataforma de Transporte Privado
+                </h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Diseño y desarrollo integral de la plataforma web de reservas y cotización de traslados privados en Lima y provincias. Implementación de mapa interactivo con GPS, cálculo automático de tarifas sin cobros dinámicos, cuentas de usuario, tickets digitales, seguimiento en vivo y conexión directa con WhatsApp.
+                </p>
+              </div>
+            </article>
+
+            <!-- Formación -->
+            <article class="relative pl-7">
+              <span
+                class="absolute -left-[6.5px] top-6 w-3 h-3 rounded-full bg-sky-400 ring-4 ring-[#05060A]"
+                aria-hidden="true"
+              ></span>
+              <div class="spotlight-card rounded-2xl p-6 space-y-2">
+                <span class="text-xs font-medium text-sky-300 block">2023 – Actualidad</span>
+                <h3 class="font-display text-lg font-bold text-slate-100">
+                  Formación Continua en Desarrollo Web
+                </h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Estudio y práctica constante en desarrollo frontend y backend, diseño de interfaces modernas con Tailwind CSS, JavaScript, React, Node.js, bases de datos relacionales y despliegue web.
+                </p>
+              </div>
+            </article>
+
+            <!-- Próximamente -->
+            <article class="relative pl-7">
+              <span
+                class="absolute -left-[6.5px] top-6 w-3 h-3 rounded-full bg-slate-600 ring-4 ring-[#05060A]"
+                aria-hidden="true"
+              ></span>
+              <div class="glass-card rounded-2xl border-dashed border-white/15 p-6 space-y-2">
+                <span class="text-xs font-medium text-slate-400 block">Próximamente</span>
+                <h3 class="font-display text-lg font-bold text-slate-100">
+                  Nuevos proyectos en camino…
+                </h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Explorando nuevas soluciones web y aplicaciones interactivas que pronto se sumarán al portafolio.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           VISTA 4: TECNOLOGÍAS (#tecnologias — Estructura y filtros intactos)
+           ============================================================== -->
+      <section id="view-tecnologias" class="spa-view space-y-9" aria-label="Tecnologías" hidden>
+        <div class="space-y-6 pb-8 border-b border-white/10" data-stagger style="--stagger-i: 0">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="max-w-2xl space-y-2.5">
+              <span class="eyebrow">Stack &amp; Herramientas</span>
+              <h1 class="font-display text-4xl sm:text-5xl font-bold text-slate-50">
+                Stack Tecnológico
+              </h1>
+              <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                Tecnologías organizadas por especialidad, consolidando el stack aplicado en proyectos lanzados como
+                <a
+                  href="https://pulseradar-wheat.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[#FF5C77] hover:text-[#FF2A4B] transition-colors font-mono text-sm"
+                  translate="no"
+                  >PulseRadar</a
+                >
+                y
+                <a
+                  href="https://transportador.online"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sky-300 hover:text-white transition-colors font-mono text-sm"
+                  translate="no"
+                  >transportador.online</a
+                >.
+              </p>
+            </div>
+            <div class="glass-card rounded-xl px-4 py-2.5 self-start md:self-auto">
+              <span id="tech-visible-count" class="font-mono text-xs text-slate-200 tabular-nums">
+                26 tecnologías
+              </span>
+            </div>
+          </div>
+
+          <!-- Filtros interactivos -->
+          <div
+            id="tech-filters"
+            class="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Filtrar tecnologías por proyecto o categoría"
+          >
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-pill">
+              Todas
+            </button>
+            <button type="button" data-filter="pulseradar" aria-pressed="false" class="filter-pill">
+              PulseRadar
+            </button>
+            <button type="button" data-filter="transporte" aria-pressed="false" class="filter-pill">
+              Transporte
+            </button>
+            <button type="button" data-filter="frontend" aria-pressed="false" class="filter-pill">
+              Frontend
+            </button>
+            <button type="button" data-filter="backend" aria-pressed="false" class="filter-pill">
+              Backend
+            </button>
+            <button type="button" data-filter="database" aria-pressed="false" class="filter-pill">
+              Bases de datos
+            </button>
+            <button type="button" data-filter="testing" aria-pressed="false" class="filter-pill">
+              Testing
+            </button>
+            <button type="button" data-filter="tools" aria-pressed="false" class="filter-pill">
+              Herramientas &amp; Deploy
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Grid por Categorías (26 tecnologías únicas, 0 duplicados) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6" data-stagger style="--stagger-i: 1">
+          <!-- Frontend (9) -->
+          <article
+            data-category-card="frontend"
+            class="lg:col-span-7 spotlight-card rounded-2xl p-6 sm:p-7 space-y-5"
+          >
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  Interfaz &amp; Visualización
+                </span>
+                <h2 class="font-display text-2xl font-bold text-slate-50 mt-1">Frontend</h2>
+              </div>
+              <span data-category-count class="font-mono text-xs text-slate-400 tabular-nums">9</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3" translate="no">
+              <div data-tech-item data-tags="frontend pulseradar transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-react-original colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">React</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="frontend pulseradar" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-typescript-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">TypeScript</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="frontend transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">JavaScript</p>
+                  <p class="font-mono text-[10px] text-sky-300">TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="frontend pulseradar transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-tailwindcss-original colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Tailwind CSS</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="frontend pulseradar" class="tech-chip">
+                <span class="tech-chip-icon text-[#FF2A4B]">
+                  <i class="fas fa-chart-area text-base" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Recharts</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="frontend transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-html5-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">HTML5</p>
+                  <p class="font-mono text-[10px] text-sky-300">TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="frontend transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-css3-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">CSS3</p>
+                  <p class="font-mono text-[10px] text-sky-300">TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="frontend transporte" class="tech-chip">
+                <span class="tech-chip-icon text-sky-300">
+                  <i class="fas fa-mobile-screen-button text-base" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">PWA / Web App</p>
+                  <p class="font-mono text-[10px] text-sky-300">TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="frontend" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-bootstrap-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Bootstrap</p>
+                  <p class="font-mono text-[10px] text-slate-400">UI</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Backend (6) -->
+          <article
+            data-category-card="backend"
+            class="lg:col-span-5 spotlight-card rounded-2xl p-6 sm:p-7 space-y-5"
+          >
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  APIs &amp; Tiempo Real
+                </span>
+                <h2 class="font-display text-2xl font-bold text-slate-50 mt-1">Backend</h2>
+              </div>
+              <span data-category-count class="font-mono text-xs text-slate-400 tabular-nums">6</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" translate="no">
+              <div data-tech-item data-tags="backend pulseradar" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-python-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Python</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="backend pulseradar" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-fastapi-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">FastAPI</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="backend pulseradar" class="tech-chip">
+                <span class="tech-chip-icon text-[#FF2A4B]">
+                  <i class="fas fa-bolt text-base" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">WebSockets</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · STREAM</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="backend transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-nodejs-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Node.js</p>
+                  <p class="font-mono text-[10px] text-sky-300">TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="backend" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-php-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">PHP</p>
+                  <p class="font-mono text-[10px] text-slate-400">SERVER</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="backend" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-java-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Java</p>
+                  <p class="font-mono text-[10px] text-slate-400">POO</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bases de datos (2) -->
+          <article
+            data-category-card="database"
+            class="lg:col-span-6 spotlight-card rounded-2xl p-6 sm:p-7 space-y-5"
+          >
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  Persistencia Relacional
+                </span>
+                <h2 class="font-display text-2xl font-bold text-slate-50 mt-1">Bases de datos</h2>
+              </div>
+              <span data-category-count class="font-mono text-xs text-slate-400 tabular-nums">2</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" translate="no">
+              <div data-tech-item data-tags="database pulseradar" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-sqlite-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">SQLite</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · HISTORIAL</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="database transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-mysql-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">MySQL / SQL</p>
+                  <p class="font-mono text-[10px] text-sky-300">TR · RESERVAS</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Testing (1) -->
+          <article
+            data-category-card="testing"
+            class="lg:col-span-6 spotlight-card rounded-2xl p-6 sm:p-7 space-y-5"
+          >
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  Calidad &amp; Verificación
+                </span>
+                <h2 class="font-display text-2xl font-bold text-slate-50 mt-1">Testing</h2>
+              </div>
+              <span data-category-count class="font-mono text-xs text-slate-400 tabular-nums">1</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+              <div data-tech-item data-tags="testing pulseradar" class="tech-chip justify-between">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="tech-chip-icon">
+                    <i class="devicon-pytest-plain colored" aria-hidden="true"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium text-slate-100 truncate" translate="no">Pytest</p>
+                    <p class="text-xs text-slate-400">
+                      Pruebas automatizadas de API, persistencia y motor NLP en PulseRadar
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] text-[#FF5C77] shrink-0" translate="no">PR</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Herramientas & Deploy (8) -->
+          <article
+            data-category-card="tools"
+            class="lg:col-span-12 spotlight-card rounded-2xl p-6 sm:p-7 space-y-5"
+          >
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  Build, Integraciones &amp; Despliegue
+                </span>
+                <h2 class="font-display text-2xl font-bold text-slate-50 mt-1">
+                  Herramientas &amp; Deploy
+                </h2>
+              </div>
+              <span data-category-count class="font-mono text-xs text-slate-400 tabular-nums">8</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3" translate="no">
+              <div data-tech-item data-tags="tools pulseradar" class="tech-chip">
+                <span class="tech-chip-icon text-slate-100">
+                  <i class="devicon-vercel-original text-base" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Vercel</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · DEPLOY FE</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="tools pulseradar" class="tech-chip">
+                <span class="tech-chip-icon text-sky-400">
+                  <i class="fas fa-cloud-arrow-up text-base" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Render</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · DEPLOY BE</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="tools pulseradar" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-vitejs-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Vite</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · BUNDLER</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="tools pulseradar transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-git-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">Git</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="tools pulseradar transporte" class="tech-chip">
+                <span class="tech-chip-icon text-slate-100">
+                  <i class="fab fa-github text-base" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">GitHub</p>
+                  <p class="font-mono text-[10px] text-[#FF5C77]">PR · TR</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="tools pulseradar transporte" class="tech-chip">
+                <span class="tech-chip-icon">
+                  <i class="devicon-vscode-plain colored" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">VS Code</p>
+                  <p class="font-mono text-[10px] text-slate-400">IDE</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="tools transporte" class="tech-chip">
+                <span class="tech-chip-icon text-sky-300">
+                  <i class="fas fa-map-location-dot text-base" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">API Mapas &amp; GPS</p>
+                  <p class="font-mono text-[10px] text-sky-300">TR · GEO EN VIVO</p>
+                </div>
+              </div>
+
+              <div data-tech-item data-tags="tools transporte" class="tech-chip">
+                <span class="tech-chip-icon text-emerald-400">
+                  <i class="fab fa-whatsapp text-base" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-slate-100 truncate">WhatsApp API</p>
+                  <p class="font-mono text-[10px] text-sky-300">TR · MENSAJERÍA</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Leyenda discreta -->
+        <div
+          class="glass-card rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400"
+          data-stagger
+          style="--stagger-i: 2"
+        >
+          <div class="flex flex-wrap items-center gap-5">
+            <span class="inline-flex items-center gap-2">
+              <span class="font-mono text-[#FF5C77] font-semibold">PR</span>
+              <span>Utilizado en PulseRadar</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="font-mono text-sky-300 font-semibold">TR</span>
+              <span>Utilizado en Transporte Privado (transportador.online)</span>
+            </span>
+          </div>
+          <a
+            href="#portafolio"
+            data-view-nav="portafolio"
+            class="text-slate-200 hover:text-[#FF2A4B] transition-colors font-medium inline-flex items-center gap-1.5"
+          >
+            <span>Ver proyectos en acción</span>
+            <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
           </a>
         </div>
       </section>
 
-    </main>
-    <!-- Modal de detalles: Eduardo Transporte Privado -->
-    <div id="project-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div class="glass max-w-3xl w-full rounded-3xl overflow-hidden border border-emerald-500/30 shadow-2xl max-h-[90vh] flex flex-col">
-        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0A0F14]">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-            <span class="font-mono text-xs text-emerald-300 truncate">https://transportador.online</span>
+      <!-- ==============================================================
+           VISTA 5: CONTACTO (#contacto)
+           ============================================================== -->
+      <section id="view-contacto" class="spa-view" aria-label="Contacto" hidden>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Canales rápidos -->
+          <div class="lg:col-span-5 space-y-7" data-stagger style="--stagger-i: 0">
+            <div class="space-y-4">
+              <span class="eyebrow">Contacto Directo</span>
+              <h1 class="font-display text-4xl sm:text-5xl font-bold text-slate-50 leading-[1.08]">
+                Hablemos de tu <span class="text-[#FF2A4B]">próximo proyecto</span>
+              </h1>
+              <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                ¿Tienes una idea en mente o necesitas llevar tu negocio a la web? Estoy disponible para proyectos freelance, desarrollo web y colaboraciones.
+              </p>
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- Email + copiar -->
+              <div class="spotlight-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-[#FF2A4B]/12 border border-[#FF2A4B]/30 flex items-center justify-center text-[#FF2A4B] shrink-0">
+                    <i class="fas fa-envelope text-base" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="font-display text-sm font-bold text-slate-100">Email</h2>
+                    <a
+                      href="mailto:jeremyqr54@gmail.com"
+                      class="block text-sm font-mono text-slate-400 hover:text-white transition-colors truncate"
+                      translate="no"
+                    >
+                      jeremyqr54@gmail.com
+                    </a>
+                  </div>
+                </div>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  aria-label="Copiar dirección de correo jeremyqr54@gmail.com"
+                  class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium shrink-0"
+                >
+                  <i class="far fa-copy text-xs" aria-hidden="true"></i>
+                  <span>Copiar</span>
+                </button>
+              </div>
+              <p id="copy-feedback" class="sr-only" aria-live="polite"></p>
+
+              <!-- LinkedIn -->
+              <a
+                href="https://www.linkedin.com/in/jerquispitira/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="spotlight-card rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-11 h-11 rounded-xl surface-inset flex items-center justify-center text-sky-300 group-hover:text-white transition-colors shrink-0">
+                    <i class="fab fa-linkedin-in text-base" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="font-display text-sm font-bold text-slate-100">LinkedIn</h2>
+                    <p class="text-sm font-mono text-slate-400 truncate" translate="no">
+                      /in/jerquispitira
+                    </p>
+                  </div>
+                </div>
+                <i
+                  class="fas fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-slate-200 transition-colors shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="https://github.com/Harlock5447"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="spotlight-card rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-11 h-11 rounded-xl surface-inset flex items-center justify-center text-slate-200 group-hover:text-white transition-colors shrink-0">
+                    <i class="fab fa-github text-base" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="font-display text-sm font-bold text-slate-100">GitHub</h2>
+                    <p class="text-sm font-mono text-slate-400 truncate" translate="no">
+                      @Harlock5447
+                    </p>
+                  </div>
+                </div>
+                <i
+                  class="fas fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-slate-200 transition-colors shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </a>
+            </div>
+
+            <div class="surface-inset rounded-2xl p-4 flex items-center justify-between gap-4 text-xs text-slate-400">
+              <span class="inline-flex items-center gap-2 text-emerald-300 font-medium">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Disponible</span>
+              </span>
+              <span>Lima, Perú · Remoto / Local</span>
+            </div>
           </div>
-          <button id="close-modal-btn" type="button" aria-label="Cerrar modal" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center transition">
-            <i class="fas fa-xmark"></i>
+
+          <!-- Formulario directo Web3Forms -->
+          <div class="lg:col-span-7" data-stagger style="--stagger-i: 1">
+            <div class="spotlight-card rounded-2xl p-7 sm:p-10 space-y-6">
+              <div class="space-y-1.5">
+                <span class="eyebrow eyebrow-cool">Mensaje Directo</span>
+                <h2 class="font-display text-2xl font-bold text-slate-50">Envíame un mensaje</h2>
+                <p class="text-sm text-slate-400">
+                  Completa los campos y tu mensaje llegará directo a mi correo.
+                </p>
+              </div>
+
+              <form
+                id="contact-form"
+                action="https://api.web3forms.com/submit"
+                method="POST"
+                novalidate
+                class="space-y-5"
+              >
+                <input type="hidden" name="access_key" value="c676ceb0-aca2-47c0-b3c4-b5861c04137a" />
+                <input type="hidden" name="from_name" value="Portafolio Jeremy QR" />
+                <input
+                  type="hidden"
+                  name="subject"
+                  id="hidden-subject"
+                  value="Nuevo mensaje desde tu Portafolio"
+                />
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  class="hidden"
+                  style="display: none"
+                  tabindex="-1"
+                  autocomplete="off"
+                  aria-hidden="true"
+                />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div class="space-y-1.5">
+                    <label
+                      for="contact-name"
+                      class="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                    >
+                      Nombre <span class="text-[#FF2A4B]" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      aria-describedby="error-name"
+                      class="field-input"
+                      placeholder="Ej: Ana García…"
+                    />
+                    <p id="error-name" class="hidden text-xs text-rose-400" role="alert"></p>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label
+                      for="contact-email"
+                      class="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                    >
+                      Email <span class="text-[#FF2A4B]" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      inputmode="email"
+                      required
+                      autocomplete="email"
+                      spellcheck="false"
+                      aria-describedby="error-email"
+                      class="field-input"
+                      placeholder="tu@correo.com…"
+                    />
+                    <p id="error-email" class="hidden text-xs text-rose-400" role="alert"></p>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label
+                    for="contact-subject"
+                    class="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                  >
+                    Asunto
+                  </label>
+                  <input
+                    id="contact-subject"
+                    name="asunto"
+                    type="text"
+                    autocomplete="off"
+                    class="field-input"
+                    placeholder="Ej: Cotización de página web, colaboración…"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label
+                    for="contact-message"
+                    class="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                  >
+                    Mensaje <span class="text-[#FF2A4B]" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    required
+                    aria-describedby="error-message"
+                    class="field-input resize-y"
+                    placeholder="Cuéntame sobre tu proyecto, objetivos o consulta…"
+                  ></textarea>
+                  <p id="error-message" class="hidden text-xs text-rose-400" role="alert"></p>
+                </div>
+
+                <button
+                  id="submit-btn"
+                  type="submit"
+                  class="w-full py-3.5 px-6 rounded-xl btn-primary text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span id="submit-btn-text">Enviar Mensaje</span>
+                  <i id="submit-btn-icon" class="fas fa-paper-plane text-xs" aria-hidden="true"></i>
+                </button>
+
+                <div id="form-msg" aria-live="polite" class="min-h-[24px]"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         MODALES MORPHING DE DETALLE DE PROYECTOS
+         ================================================================ -->
+    <!-- Modal PulseRadar -->
+    <div
+      id="pulseradar-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pulseradar-modal-title"
+      hidden
+    >
+      <div class="modal-panel">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#080A10]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+            <span class="font-mono text-xs text-slate-300 truncate">https://pulseradar-wheat.vercel.app</span>
+          </div>
+          <button
+            type="button"
+            data-close-modal
+            aria-label="Cerrar detalles de PulseRadar"
+            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-white"
+          >
+            <i class="fas fa-xmark" aria-hidden="true"></i>
           </button>
         </div>
 
-        <div class="overflow-y-auto p-6 md:p-8 space-y-6">
-          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#0B1117]">
-            <img src="img/transporte.jpg" alt="Eduardo - Transporte Privado en Lima" class="w-full h-56 md:h-72 object-cover object-top" />
+        <div class="overflow-y-auto p-6 sm:p-8 space-y-6">
+          <div class="rounded-xl overflow-hidden border border-white/10 bg-[#07080D]">
+            <img
+              src="img/pulseradar.png"
+              alt="Vista detallada de PulseRadar"
+              width="1200"
+              height="750"
+              loading="lazy"
+              class="w-full h-52 sm:h-64 object-cover"
+            />
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="inline-flex items-center gap-1.5 font-mono text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-2">
-                <i class="fas fa-circle text-[7px] text-emerald-400"></i> EN PRODUCCIÓN · LIMA, PERÚ
-              </span>
-              <h3 class="text-2xl md:text-3xl font-bold text-white">Eduardo · Transporte Privado en Lima</h3>
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="badge-launched">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                  Lanzado
+                </span>
+                <span class="text-xs text-slate-400">Full-Stack · Real-Time NLP</span>
+              </div>
+              <h3 id="pulseradar-modal-title" class="font-display text-2xl font-bold text-slate-50" translate="no">
+                PulseRadar
+              </h3>
+              <p class="text-sm text-slate-400">
+                Plataforma Full-Stack de Inteligencia de Medios y Análisis de Sentimiento en Tiempo Real
+              </p>
             </div>
-            <a href="https://transportador.online" target="_blank" rel="noopener noreferrer" class="btn-emerald px-5 py-2.5 rounded-xl text-sm inline-flex items-center gap-2">
-              Visitar sitio web <i class="fas fa-arrow-up-right-from-square text-xs"></i>
-            </a>
+            <div class="flex flex-wrap gap-2">
+              <a
+                href="https://pulseradar-wheat.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary px-4 py-2 rounded-xl text-xs"
+              >
+                <span>Demo en vivo</span>
+                <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://github.com/Harlock5447/pulseradar"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary px-4 py-2 rounded-xl text-xs"
+              >
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
           </div>
 
-          <p class="text-gray-300 leading-relaxed">
-            Plataforma web completa para un servicio de transporte privado bajo reserva en Lima Metropolitana y provincias. Permite cotizar al instante con precio cerrado (sin tarifas dinámicas ni comisiones de apps), seleccionar origen y destino mediante mapa interactivo y GPS, validar disponibilidad en tiempo real, emitir comprobantes digitales y hacer seguimiento en vivo del conductor con confirmación directa vía WhatsApp.
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Dashboard interactivo que monitorea temas en vivo mediante Google News RSS y WebSockets, calcula polaridad con un motor NLP local y visualiza tendencias en tiempo real. Incluye Radar de Polaridad dinámico, serie temporal en picos, alertas de negatividad, Modo Comparativo (A vs. B), Briefing Ejecutivo, Inspector de publicaciones y Modo Demo.
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <p class="text-emerald-400 font-semibold mb-1"><i class="fas fa-map-location-dot mr-2"></i>Cotizador & Mapa GPS</p>
-              <p class="text-gray-400 text-xs leading-relaxed">Cálculo inmediato por kilómetro (desde S/ 3.00) o por hora (S/ 30.00/h) ajustando pines en el mapa.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <div class="surface-inset p-4 rounded-xl space-y-1">
+              <p class="text-slate-100 font-semibold">
+                <i class="fas fa-gauge-high text-[#FF2A4B] mr-2" aria-hidden="true"></i>Radar de Polaridad Dinámico
+              </p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Cálculo continuo de polaridad mediante motor NLP local sobre titulares entrantes de Google News RSS.
+              </p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <p class="text-teal-300 font-semibold mb-1"><i class="fas fa-location-crosshairs mr-2"></i>Seguimiento en Vivo</p>
-              <p class="text-gray-400 text-xs leading-relaxed">Ubicación compartible en tiempo real con familiares y verificación de llegada del conductor.</p>
+            <div class="surface-inset p-4 rounded-xl space-y-1">
+              <p class="text-slate-100 font-semibold">
+                <i class="fas fa-chart-line text-sky-400 mr-2" aria-hidden="true"></i>Serie Temporal &amp; Alertas
+              </p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Visualización de picos de sentimiento en tiempo real sobre WebSockets con alertas automáticas de negatividad.
+              </p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <p class="text-emerald-400 font-semibold mb-1"><i class="fas fa-ticket mr-2"></i>Cuentas & Ticket Digital</p>
-              <p class="text-gray-400 text-xs leading-relaxed">Historial de viajes, comprobante digital al instante y pagos flexibles (Yape, Plin, efectivo o transferencia).</p>
+            <div class="surface-inset p-4 rounded-xl space-y-1">
+              <p class="text-slate-100 font-semibold">
+                <i class="fas fa-scale-balanced text-[#FF2A4B] mr-2" aria-hidden="true"></i>Modo Comparativo (A vs. B)
+              </p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Contrasta en paralelo la evolución de sentimiento y volumen de menciones entre dos temas simultáneos.
+              </p>
             </div>
-            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <p class="text-teal-300 font-semibold mb-1"><i class="fab fa-whatsapp mr-2"></i>Integración WhatsApp & App</p>
-              <p class="text-gray-400 text-xs leading-relaxed">Confirmación en un clic por WhatsApp directo y experiencia instalable tipo Web App (PWA).</p>
+            <div class="surface-inset p-4 rounded-xl space-y-1">
+              <p class="text-slate-100 font-semibold">
+                <i class="fas fa-file-lines text-sky-400 mr-2" aria-hidden="true"></i>Briefing Ejecutivo &amp; Modo Demo
+              </p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Generación de resúmenes ejecutivos, inspector detallado de publicaciones y modo demo interactivo sin fricción.
+              </p>
             </div>
           </div>
 
-          <div>
-            <p class="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">Tecnologías aplicadas</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">HTML5 / CSS3</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">JavaScript</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">Tailwind CSS</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/25">React</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/25">Node.js</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/25">MySQL / SQL</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">Mapas & GPS</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">Tiempo Real</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">PWA</span>
-              <span class="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">WhatsApp API</span>
+          <div class="space-y-2.5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Arquitectura &amp; Stack
+            </p>
+            <div class="flex flex-wrap gap-1.5" translate="no">
+              <span class="stack-tag stack-tag-crimson">Python</span>
+              <span class="stack-tag stack-tag-crimson">FastAPI</span>
+              <span class="stack-tag stack-tag-cool">WebSockets</span>
+              <span class="stack-tag">SQLite</span>
+              <span class="stack-tag">React</span>
+              <span class="stack-tag">TypeScript</span>
+              <span class="stack-tag">Vite</span>
+              <span class="stack-tag">Tailwind CSS</span>
+              <span class="stack-tag">Recharts</span>
+              <span class="stack-tag">Pytest</span>
+              <span class="stack-tag">Render</span>
+              <span class="stack-tag">Vercel</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <script>
-      (function () {
-        const modal = document.getElementById('project-modal');
-        const closeBtn = document.getElementById('close-modal-btn');
-        const openBtns = document.querySelectorAll('[data-open-project-modal]');
-        if (!modal) return;
-
-        function openModal() {
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-          document.body.style.overflow = 'hidden';
-        }
-        function closeModal() {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-          document.body.style.overflow = '';
-        }
-
-        openBtns.forEach((btn) => btn.addEventListener('click', openModal));
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-        });
-      })();
-    </script>
-    <footer class="border-t border-white/10 bg-[#050709]/80 backdrop-blur-md mt-auto">
-      <div class="max-w-7xl mx-auto px-6 md:px-10 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div class="flex items-center gap-3 text-sm text-gray-500">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <p>© 2026 Jeremy Quispitira · Lima, Perú.</p>
+    <!-- Modal Eduardo Transporte Privado -->
+    <div
+      id="transporte-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="transporte-modal-title"
+      hidden
+    >
+      <div class="modal-panel">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#080A10]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+            <span class="font-mono text-xs text-slate-300 truncate">https://transportador.online</span>
+          </div>
+          <button
+            type="button"
+            data-close-modal
+            aria-label="Cerrar detalles de Eduardo Transporte Privado"
+            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-white"
+          >
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
-        <div class="flex items-center space-x-6 text-gray-400">
-          <a class="hover:text-emerald-400 transition flex items-center gap-2 text-sm" href="https://transportador.online" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-globe"></i><span class="font-mono text-xs hidden sm:inline">transportador.online</span>
+
+        <div class="overflow-y-auto p-6 sm:p-8 space-y-6">
+          <div class="rounded-xl overflow-hidden border border-white/10 bg-[#07080D]">
+            <img
+              src="img/transporte.jpg"
+              alt="Eduardo - Transporte Privado en Lima"
+              width="1024"
+              height="526"
+              loading="lazy"
+              class="w-full h-52 sm:h-64 object-cover object-top"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="badge-launched">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                  Lanzado
+                </span>
+                <span class="text-xs text-slate-400">Lima, Perú</span>
+              </div>
+              <h3 id="transporte-modal-title" class="font-display text-2xl font-bold text-slate-50">
+                Eduardo · Transporte Privado en Lima
+              </h3>
+            </div>
+            <a
+              href="https://transportador.online"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm"
+            >
+              <span>Visitar sitio web</span>
+              <i class="fas fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Plataforma web completa para un servicio de transporte privado bajo reserva en Lima Metropolitana y provincias. Permite cotizar al instante con precio cerrado (sin tarifas dinámicas ni comisiones de apps), seleccionar origen y destino mediante mapa interactivo y GPS, validar disponibilidad en tiempo real, emitir comprobantes digitales y hacer seguimiento en vivo del conductor con confirmación directa vía WhatsApp.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <div class="surface-inset p-4 rounded-xl space-y-1">
+              <p class="text-slate-100 font-semibold">
+                <i class="fas fa-map-location-dot text-[#FF2A4B] mr-2" aria-hidden="true"></i>Cotizador &amp; Mapa GPS
+              </p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Cálculo inmediato por kilómetro (desde S/ 3.00) o por hora (S/ 30.00/h) ajustando pines en el mapa.
+              </p>
+            </div>
+            <div class="surface-inset p-4 rounded-xl space-y-1">
+              <p class="text-slate-100 font-semibold">
+                <i class="fas fa-location-crosshairs text-sky-400 mr-2" aria-hidden="true"></i>Seguimiento en Vivo
+              </p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Ubicación compartible en tiempo real con familiares y verificación de llegada del conductor.
+              </p>
+            </div>
+            <div class="surface-inset p-4 rounded-xl space-y-1">
+              <p class="text-slate-100 font-semibold">
+                <i class="fas fa-ticket text-[#FF2A4B] mr-2" aria-hidden="true"></i>Cuentas &amp; Ticket Digital
+              </p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Historial de viajes, comprobante digital al instante y pagos flexibles (Yape, Plin, efectivo o transferencia).
+              </p>
+            </div>
+            <div class="surface-inset p-4 rounded-xl space-y-1">
+              <p class="text-slate-100 font-semibold">
+                <i class="fab fa-whatsapp text-emerald-400 mr-2" aria-hidden="true"></i>Integración WhatsApp &amp; App
+              </p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Confirmación en un clic por WhatsApp directo y experiencia instalable tipo Web App (PWA).
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Tecnologías aplicadas
+            </p>
+            <div class="flex flex-wrap gap-1.5" translate="no">
+              <span class="stack-tag">HTML5 / CSS3</span>
+              <span class="stack-tag">JavaScript</span>
+              <span class="stack-tag">Tailwind CSS</span>
+              <span class="stack-tag">React</span>
+              <span class="stack-tag">Node.js</span>
+              <span class="stack-tag">MySQL / SQL</span>
+              <span class="stack-tag">Mapas &amp; GPS</span>
+              <span class="stack-tag">Tiempo Real</span>
+              <span class="stack-tag">PWA</span>
+              <span class="stack-tag">WhatsApp API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer minimalista -->
+    <footer class="site-footer">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs sm:text-sm text-slate-400">
+          © 2026 Jeremy Quispitira · Lima, Perú.
+        </p>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="https://github.com/Harlock5447"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="w-9 h-9 rounded-full btn-ghost text-slate-400 hover:text-white"
+          >
+            <i class="fab fa-github text-base" aria-hidden="true"></i>
           </a>
-          <a class="hover:text-emerald-400 transition" href="https://github.com/Harlock5447" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github text-lg"></i></a>
-          <a class="hover:text-teal-300 transition" href="https://www.linkedin.com/in/jerquispitira/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin text-lg"></i></a>
-          <a class="hover:text-amber-400 transition" href="mailto:jeremyqr54@gmail.com" aria-label="Email"><i class="fas fa-envelope text-lg"></i></a>
+          <a
+            href="https://www.linkedin.com/in/jerquispitira/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="w-9 h-9 rounded-full btn-ghost text-slate-400 hover:text-white"
+          >
+            <i class="fab fa-linkedin-in text-base" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </footer>
 
-    <script>
-      // Menú móvil
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const menuIcon = document.getElementById('mobile-menu-icon');
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', () => {
-          const isHidden = mobileMenu.classList.toggle('hidden');
-          menuBtn.setAttribute('aria-expanded', String(!isHidden));
-          if (menuIcon) {
-            menuIcon.className = isHidden ? 'fas fa-bars text-lg' : 'fas fa-xmark text-lg';
-          }
-        });
-      }
-
-      // Animación reveal con IntersectionObserver
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('active');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        revealEls.forEach((el) => io.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('active'));
-      }
-    </script>
+    <script src="js/main.js" defer></script>
   </body>
 </html>
